@@ -1,0 +1,111 @@
+/* =========================================================
+   Design tokens
+   The single source of colours, type, spacing and motion.
+   Other stylesheets read these with var(--name) only.
+   ========================================================= */
+
+:root {
+  /* ---- Brand palette (from the client brief) ---- */
+  --color-navy: #10243A;
+  --color-emerald: #008C78;
+  --color-mint: #DDF5EE;
+  --color-off-white: #F7F9FC;
+  --color-slate: #536477;
+
+  /* ---- Supporting shades ---- */
+  --color-white: #FFFFFF;
+  --color-navy-700: #1B3552;
+  --color-emerald-700: #007A66; /* darker emerald that passes AA for text */
+  --color-border: #DCE3EC;
+
+  /* ---- Semantic roles: components use these, not the raw palette ---- */
+  --color-bg: var(--color-off-white);
+  --color-surface: var(--color-white);
+  --color-surface-tint: var(--color-mint);
+  --color-surface-dark: var(--color-navy);
+  --color-text: var(--color-navy);
+  --color-text-muted: var(--color-slate);
+  --color-link: var(--color-emerald-700);
+  --color-accent: var(--color-emerald);
+  --color-accent-strong: var(--color-emerald-700);
+  --color-on-accent: var(--color-white);
+  --color-on-dark: var(--color-off-white);
+  --color-on-dark-link: var(--color-mint);
+  --color-focus: var(--color-emerald-700);
+  --color-focus-on-dark: var(--color-mint);
+
+  /* ---- Typography ---- */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.7rem + 2.8vw, 3.75rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
+  --measure: 68ch; /* comfortable reading line length */
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: clamp(var(--space-8), 8vw, var(--space-9));
+
+  /* ---- Layout ---- */
+  --container-max: 75rem;
+  --container-pad: clamp(1rem, 4vw, 2rem);
+  --header-height: 4.5rem;
+  /* Breakpoints (media queries cannot read variables):
+     sm 40rem (640px) · md 48rem (768px) · lg 64rem (1024px) · xl 80rem (1280px) */
+
+  /* ---- Shape ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* ---- Elevation (navy-tinted and subtle) ---- */
+  --shadow-sm: 0 1px 2px rgb(16 36 58 / 0.06);
+  --shadow-md: 0 4px 16px rgb(16 36 58 / 0.08);
+  --shadow-lg: 0 12px 40px rgb(16 36 58 / 0.12);
+
+  /* ---- Gradients ---- */
+  --gradient-hero: linear-gradient(160deg, var(--color-off-white) 0%, var(--color-mint) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--color-emerald) 0%, var(--color-navy) 100%);
+
+  /* ---- Focus ---- */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* ---- Motion (restrained) ---- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Stacking order ---- */
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-skip-link: 300;
+}
