@@ -3,29 +3,36 @@
 A lightweight, responsive marketing website for **SoloDesk AI**, a proposed AI receptionist
 and personal business assistant for Canadian independent business owners.
 
+**Live preview:** https://jamil8051.github.io/solodesk-ai-website/ (published from the `dev` branch)
+
 > **Product status:** SoloDesk AI is a working name, and the product is **in development**.
 > Every feature, workflow and price on this site is proposed and subject to pilot validation.
 > All demonstrations are simulated and use fictional data.
 
 ## Tech stack
 
-- HTML5, CSS3 and vanilla JavaScript
+- HTML5, CSS3 and vanilla JavaScript (ES modules)
 - No framework, no build step, no paid APIs, no live AI
 - Tests: Python 3 standard library (`unittest`), no installs needed
-- Hosting (planned): GitHub, deployed with Cloudflare Pages
+- Hosting: GitHub Pages for previews; Cloudflare Pages planned for launch
 
 ## Project structure
 
 ```
 /
-├── index.html          # single page with anchored sections
+├── index.html              # single page with anchored sections
 ├── css/
-│   ├── tokens.css      # design tokens: colours, type, spacing, motion
-│   └── base.css        # reset, typography, layout and accessibility helpers
-├── js/                 # added from module 2
-├── assets/icons/       # local SVG icons only
-├── tests/              # unittest suite
-├── architecture.md     # high-level architecture overview
+│   ├── tokens.css          # design tokens: colours, type, spacing, motion
+│   ├── base.css            # reset, typography, layout and accessibility helpers
+│   └── components/         # buttons, header, hero, cards
+├── js/
+│   ├── main.js             # entry point: loads data, renders sections
+│   ├── nav.js              # mobile menu
+│   └── render.js           # pure functions: data → escaped HTML
+├── data/                   # JSON content: site config, problems, hero demo
+├── assets/icons/           # favicon and SVG icon sprite
+├── tests/                  # unittest suite
+├── architecture.md         # high-level architecture overview
 └── README.md
 ```
 
@@ -36,9 +43,18 @@ See [architecture.md](architecture.md) for the full picture.
 - `main`: reviewed, approved code only
 - `dev`: day-to-day development; merged into `main` after review
 
+## Edit content
+
+Most text that changes often lives in `data/`, not in the HTML:
+
+- `data/site.json`: brand name (it updates every `<span data-brand>`) and status labels
+- `data/problems.json`: problem cards and customer types
+- `data/hero-demo.json`: the simulated call in the hero
+
 ## Preview locally
 
-Any static file server works. With Python:
+The page loads ES modules and JSON, so open it through a web server rather than
+double-clicking the file:
 
 ```bash
 python3 -m http.server 8000
@@ -57,8 +73,10 @@ python3 -m unittest discover -s tests -v
 The suite checks:
 
 - design tokens (the brand palette and WCAG AA colour contrast)
-- base CSS rules (tokens only, visible focus, reduced motion)
-- page structure (landmarks, headings, unique ids, in-page links)
+- base and component CSS (tokens only, visible focus, reduced motion, touch targets)
+- page structure and navigation (landmarks, headings, menu order, calls to action)
+- content data (required fields, icons, "simulated" labels, no unverifiable claims)
+- JavaScript modules (imports, data paths, escaping of every inserted value)
 - the file-size rule below
 
 ## Build plan
@@ -67,16 +85,16 @@ The site is built and reviewed one module at a time.
 
 | # | Module | Status |
 |---|--------|--------|
-| 1 | Foundation: page shell, design tokens, base styles | In review |
-| 2 | Header and navigation: brand config, mobile menu | Planned |
-| 3 | Hero and problem section | Planned |
+| 1 | Foundation: page shell, design tokens, base styles | Done, in review |
+| 2 | Header and navigation: brand config, mobile menu | Done, in review |
+| 3 | Hero (with simulated call) and problem section | Done, in review |
 | 4 | Our solution and features | Planned |
 | 5 | Interactive demos (simulated) | Planned |
 | 6 | Industries, pricing, Canadian impact, technology and trust | Planned |
 | 7 | Pilot form, About, Contact, footer, Privacy and Terms | Planned |
 | 8 | Responsive, accessibility and quality pass, then publish | Planned |
 
-After module 3, the visual design is shown for approval before the remaining modules are built.
+The client reviews the visual design after module 3, before the remaining modules are built.
 
 ## Conventions
 
@@ -84,7 +102,8 @@ After module 3, the visual design is shown for approval before the remaining mod
 - **Tokens only:** colours, sizes and motion are defined once in `css/tokens.css`.
   Other stylesheets use `var(--token)` and never contain raw colour values.
 - **Replaceable brand:** the brand name in the page body is wrapped in `<span data-brand>`,
-  so it can be changed in one place.
+  so it can be changed in one place (`data/site.json`).
+- **Escaped content:** text from `data/` is always escaped before it reaches the page.
 - **Honest content:** never invent people, testimonials, endorsements, certifications or results.
   Mark proposed features and simulations clearly.
 - **Accessibility:** follow WCAG 2.2 AA practices: keyboard access, visible focus,
