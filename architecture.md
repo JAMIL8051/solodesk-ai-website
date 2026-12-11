@@ -18,7 +18,8 @@ Audiences: business owners, pilot customers, government and innovation bodies, i
 | Content | No invented people, testimonials, endorsements, certifications or results |
 | Editing | A beginner can edit it, and the brand name can be swapped in one place |
 | Quality | WCAG 2.2 AA practices, fast loading, works on desktop, tablet and mobile |
-| Hosting | GitHub Pages preview today; Cloudflare Pages planned for launch (see PUBLISHING.md) |
+| Hosting | GitHub Pages today; Cloudflare Pages planned for launch (see PUBLISHING.md) |
+| CI/CD | GitHub Actions runs the unit tests on every push and pull request; GitHub Pages republishes `dev` |
 
 ## 3. System overview
 
@@ -64,8 +65,8 @@ The site runs entirely in the browser. The only planned outside link is the pilo
 /
 ├── index.html            # page shell: head, header, hero, problems, footer
 ├── sections/             # one HTML fragment per later section, loaded by js/sections.js
-├── privacy.html          # placeholder
-├── terms.html            # placeholder
+├── privacy.html          # privacy notice
+├── terms.html            # terms of use
 ├── css/
 │   ├── tokens.css        # colours, fonts, spacing
 │   ├── base.css          # reset, typography, accessibility (focus and contrast)

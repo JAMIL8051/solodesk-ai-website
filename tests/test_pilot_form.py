@@ -89,9 +89,11 @@ class PilotFormTest(unittest.TestCase):
         form = self.page.find("form")[0]
         self.assertIn("novalidate", form)
         self.assertNotIn("action", form)
-        self.assertIn("This form is not connected yet.", self.html)
+        notice = re.search(r'id="pilot-notice">(.*?)</p>', self.html).group(1)
+        self.assertIn("not open yet", notice)
+        self.assertIn("does not send or save", notice)
         note = self.page.find("button", type="submit")[0]["aria-describedby"]
-        self.assertIn("not connected yet", re.search(rf'id="{note}">(.*?)<', self.html).group(1))
+        self.assertIn("nothing is sent", re.search(rf'id="{note}">(.*?)<', self.html).group(1))
         self.assertEqual(len(self.page.find("p", role="status")), 1)
 
 
@@ -103,7 +105,7 @@ class PilotScriptTest(unittest.TestCase):
 
     def test_success_message_never_claims_the_answers_were_received(self):
         message = re.search(r'NOT_SENT =\s*"([^"]+)"', self.src).group(1)
-        self.assertIn("not connected yet", message)
+        self.assertIn("not open yet", message)
         self.assertIn("nothing was sent", message)
         self.assertNotRegex(message.lower(), r"received|we will contact|submitted")
 

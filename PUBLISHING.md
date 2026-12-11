@@ -6,10 +6,11 @@ The everyday steps need no coding experience.
 ## 1. Where the website lives today
 
 - **Code:** the GitHub repository `JAMIL8051/solodesk-ai`
-- **Preview link for the client:** https://jamil8051.github.io/solodesk-ai/
+- **Website link:** https://jamil8051.github.io/solodesk-ai/ (the GitHub Pages address until launch)
 - **Published by:** GitHub Pages, from the `dev` branch
-- **Updates:** every change pushed to `dev` appears on the preview link about one to two minutes later
-- **Search engines:** the preview is hidden from them by a `noindex` line in each page (see the launch checklist)
+- **Updates:** every change pushed to `dev` appears on the website about one to two minutes later
+- **Search engines:** the pages are open to search engines (there is no `noindex` line)
+- **Automatic checks:** every push runs the tests first (section 7)
 
 ## 2. Change text, prices or contact details
 
@@ -36,10 +37,10 @@ Steps on the GitHub website:
 2. Click the pencil icon to edit.
 3. Change only the text between quotation marks. Keep every comma, colon and bracket.
 4. Click **Commit changes** and commit to `dev`.
-5. Wait one to two minutes, then refresh the preview link.
+5. Wait one to two minutes, then refresh the website.
 
 To add a verified contact email, put it between the empty quotation marks, for example
-`"email": "pilot@example.ca"`. Blank addresses show "To be confirmed".
+`"email": "pilot@example.ca"`. Blank addresses show "Coming soon".
 
 ## 3. Check a change before publishing
 
@@ -60,9 +61,8 @@ Do these before sharing the site publicly:
 - [ ] Review pull request #1 and merge `dev` into `main`.
 - [ ] Add the verified contact emails to `data/contact.json`.
 - [ ] Connect the pilot form to an approved form service (section 6).
-- [ ] Replace the placeholder text in `privacy.html` and `terms.html` with reviewed text.
+- [ ] Have `privacy.html` and `terms.html` reviewed, and expand them before collecting any personal information.
 - [ ] Confirm the final brand name. Change it in `data/site.json`, and in the `<title>` and description lines at the top of `index.html`, `privacy.html` and `terms.html`.
-- [ ] Remove the `noindex` line from `index.html`, `privacy.html` and `terms.html`, and update `tests/test_pages.py` (the test called `test_preview_is_hidden_from_search_engines`).
 - [ ] Move to Cloudflare Pages (section 5).
 
 ## 5. Move to Cloudflare Pages (planned for launch)
@@ -74,14 +74,15 @@ Do these before sharing the site publicly:
 5. Save and deploy. Cloudflare gives the site a `pages.dev` address, and every push to `main` republishes it.
 6. Optional: add your own domain under **Custom domains**.
 7. In `privacy.html`, change "hosted on GitHub Pages" to "hosted on Cloudflare Pages".
-8. When Cloudflare is live, turn off the preview if it is no longer needed: repository **Settings → Pages**, then set the source to **None**.
+8. When Cloudflare is live, turn off the GitHub Pages copy so search engines list only one address:
+   repository **Settings → Pages**, then set the source to **None**.
 
 Every link in the site is relative, so it works both inside the `/solodesk-ai/` folder on GitHub Pages
 and at the root of a Cloudflare or custom domain. A test checks this.
 
 ## 6. Connect the pilot form later
 
-The form is a preview: it checks the answers in the browser and says plainly that nothing was sent.
+Until pilot sign-up opens, the form checks the answers in the browser and says plainly that nothing was sent.
 To connect it, pick one option:
 
 - **Google Forms (free):** create a Google Form with the same ten questions. In `sections/pilot.html`,
@@ -91,13 +92,24 @@ To connect it, pick one option:
 
 Whichever option you choose, also:
 
-- update the "not connected" notes in `sections/pilot.html` and `js/pilot-form.js`
+- update the "not open yet" notes in `sections/pilot.html` and `js/pilot-form.js`
 - update `privacy.html` to say who receives the answers and why
 - update `tests/test_pilot_form.py`, which checks on purpose that nothing is sent today
 
-## 7. If something goes wrong
+## 7. Automatic checks (CI/CD)
 
-- **The preview shows an old version:** wait two minutes and refresh with Ctrl+F5. The repository's
+- **CI:** `.github/workflows/ci.yml` runs every unit test on each push to `dev` or `main` and on each
+  pull request into `main`. The result shows as a tick or a cross next to the commit, and in the
+  **Actions** tab under "CI".
+- **CD:** GitHub Pages republishes `dev` by itself after each push ("pages build and deployment").
+- **Next steps for a developer:** make publishing wait for the tests, either by switching
+  **Settings → Pages** to "GitHub Actions" with a deploy job after the test job, or by letting
+  Cloudflare Pages deploy `main` (section 5). Then add a rule for `main` that requires "Unit tests" to pass.
+
+## 8. If something goes wrong
+
+- **A check failed:** open the **Actions** tab, click the failed "CI" run and read which test failed.
+- **The website shows an old version:** wait two minutes and refresh with Ctrl+F5. The repository's
   **Actions** tab shows each "pages build and deployment" run and whether it succeeded.
 - **A change broke the page:** every module is its own commit, so a change can be undone with
-  `git revert <commit id>` followed by `git push`. The preview updates on its own.
+  `git revert <commit id>` followed by `git push`. The website updates on its own.

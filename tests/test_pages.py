@@ -47,10 +47,12 @@ class TextPagesTest(unittest.TestCase):
                 for ref in sheets + [a["src"] for t, a in page.elements if t == "img"]:
                     self.assertTrue((ROOT / ref).is_file(), ref)
 
-    def test_pages_say_they_are_placeholders(self):
+    def test_pages_are_dated_and_promise_full_text_first(self):
         for name, (html, _) in self.pages.items():
             with self.subTest(page=name):
-                self.assertIn("This is a placeholder.", html)
+                self.assertIn("Last updated:", html)
+                self.assertRegex(html, r"We will publish (a )?full [a-z ]+ before we")
+                self.assertNotIn("placeholder", html.lower())
 
     def test_brand_is_replaceable_from_site_data(self):
         site = read("js/site.js")
@@ -103,10 +105,11 @@ class SiteQualityTest(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertNotRegex(text, TRACKERS)
 
-    def test_preview_is_hidden_from_search_engines(self):
+    def test_pages_are_open_to_search_engines(self):
         for name in ["index.html", *TEXT_PAGES]:
             with self.subTest(page=name):
-                self.assertTrue(parse(read(name)).find("meta", name="robots", content="noindex"))
+                self.assertFalse(parse(read(name)).find("meta", name="robots"))
+                self.assertNotIn("noindex", read(name))
 
     def test_shared_links_get_a_title_and_description(self):
         page = parse(read("index.html"))

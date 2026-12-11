@@ -10,7 +10,7 @@ import { escapeHtml, icon } from "./render.js";
 const PRELIMINARY = "Preliminary";
 
 /** Shown until a contact address is verified and added to data/contact.json. */
-const PENDING_CONTACT = "To be confirmed";
+const PENDING_CONTACT = "Coming soon";
 
 /** One card per industry: a typical challenge and how the product could help. */
 export function renderIndustryCards(industries) {

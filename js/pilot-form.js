@@ -6,7 +6,7 @@
 
 /** Shown after a complete submission. It must never suggest the answers were received. */
 export const NOT_SENT =
-  "Thank you. Your answers are complete, but this form is not connected yet, so nothing was sent or saved.";
+  "Thank you. Your answers are complete. Pilot sign-up is not open yet, so nothing was sent or saved.";
 
 /** Shown when the value is there but in the wrong shape, by input type. */
 const FORMAT_ERRORS = {

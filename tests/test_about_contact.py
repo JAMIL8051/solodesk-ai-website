@@ -41,8 +41,8 @@ class AboutContactTest(unittest.TestCase):
 
     def test_unconfirmed_contact_details_are_labelled(self):
         renderer = (ROOT / "js" / "render-sections.js").read_text(encoding="utf-8")
-        self.assertIn('const PENDING_CONTACT = "To be confirmed";', renderer)
-        self.assertIn("once it has been verified", section(self.html, "contact"))
+        self.assertIn('const PENDING_CONTACT = "Coming soon";', renderer)
+        self.assertIn("once they are verified", section(self.html, "contact"))
 
     def test_icons_exist_in_sprite(self):
         icons = {i["icon"] for i in self.about["themes"] + self.contact["categories"]}

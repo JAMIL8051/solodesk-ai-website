@@ -136,7 +136,7 @@ main:focus {
 .site-footer a { color: var(--color-on-dark-link); }
 .site-footer :focus-visible { outline-color: var(--color-focus-on-dark); }
 
-/* ---- Temporary skeleton placeholders (removed as modules land) ---- */
+/* ---- Loading and error notes ---- */
 .placeholder-note { color: var(--color-text-muted); font-style: italic; }
 
 ::selection { background-color: var(--color-surface-tint); color: var(--color-text); }

@@ -3,7 +3,9 @@
 A lightweight, responsive marketing website for **SoloDesk AI**, a proposed AI receptionist
 and personal business assistant for Canadian independent business owners.
 
-**Live preview:** https://jamil8051.github.io/solodesk-ai/ (published from the `dev` branch)
+**Live site:** https://jamil8051.github.io/solodesk-ai/ (published from the `dev` branch by GitHub Pages)
+
+[![CI](https://github.com/JAMIL8051/solodesk-ai/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/JAMIL8051/solodesk-ai/actions/workflows/ci.yml)
 
 > **Product status:** SoloDesk AI is a working name, and the product is **in development**.
 > Every feature, workflow and price on this site is proposed and subject to pilot validation.
@@ -14,16 +16,18 @@ and personal business assistant for Canadian independent business owners.
 - HTML5, CSS3 and vanilla JavaScript (ES modules)
 - No framework, no build step, no paid APIs, no live AI
 - Tests: Python 3 standard library (`unittest`), no installs needed
-- Hosting: GitHub Pages for previews; Cloudflare Pages planned for launch
+- CI/CD: GitHub Actions runs the tests on every push and pull request; GitHub Pages republishes `dev`
+- Hosting: GitHub Pages today; Cloudflare Pages planned for launch
 
 ## Project structure
 
 ```
 /
+├── .github/workflows/ci.yml  # CI: runs the unit tests on every push and pull request
 ├── index.html              # page shell: head, header, hero, problems, footer
 ├── sections/               # one HTML file per later section, loaded into index.html
-├── privacy.html            # placeholder privacy page
-├── terms.html              # placeholder terms of use page
+├── privacy.html            # privacy notice: what the site does with information
+├── terms.html              # terms of use: how to read the site
 ├── css/
 │   ├── tokens.css          # design tokens: colours, type, spacing, motion
 │   ├── base.css            # reset, typography, layout and accessibility helpers
@@ -69,7 +73,7 @@ Most text that changes often lives in `data/`, not in the HTML:
 - `data/pricing.json`: plans, prices and voice minutes (also used by the calculator)
 - `data/impact.json`: Canadian impact goals, development areas and their status, trust principles
 - `data/about.json`: the five themes in the About section
-- `data/contact.json`: contact categories; add each verified email address here (blank shows "To be confirmed")
+- `data/contact.json`: contact categories; add each verified email address here (blank shows "Coming soon")
 - `sections/*.html`: headings and introductions of each section after the problem section
 
 ## Preview locally
@@ -102,8 +106,8 @@ The suite checks:
 - pricing and calculator (brief prices, labelled fields, no checkout, honest result text)
 - pilot form (brief fields in order, labels, no sensitive questions, nothing sent, honest message)
 - about and contact (brief vision, themes and categories, no invented people, unverified emails labelled)
-- privacy and terms pages, footer, no trackers or cookies, preview hidden from search engines
-- publishing (one preview address everywhere, relative links only, the guide names real files)
+- privacy and terms pages, footer, no trackers or cookies, open to search engines
+- publishing (one website address everywhere, relative links only, the guide names real files, CI runs these tests)
 - the file-size rule below
 
 ## Build plan
@@ -120,7 +124,8 @@ The site is built and reviewed one module at a time.
 | 6 | Industries, pricing, Canadian impact, technology and trust | Done, in review |
 | 7 | Pilot form, About and Contact | Done, in review |
 | 8 | Footer, Privacy and Terms, responsive, accessibility and quality pass | Done, in review |
-| 9 | Publish: client preview link and publishing guide | Done, in review |
+| 9 | Publish: client link and publishing guide | Done, in review |
+| 10 | Production polish: finished wording, open to search engines, CI pipeline | Done, in review |
 
 The client reviews the visual design after module 3, before the remaining modules are built.
 

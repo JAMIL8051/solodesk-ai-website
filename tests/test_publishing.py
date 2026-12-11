@@ -52,12 +52,14 @@ class PublishingTest(unittest.TestCase):
             with self.subTest(file=path.name):
                 self.assertIn(f"`data/{path.name}`", self.guide)
 
-    def test_launch_checklist_names_every_hidden_page(self):
-        checklist = self.guide.split("## 4. Launch checklist", 1)[1].split("## 5.", 1)[0]
-        for path in ROOT.glob("*.html"):
-            if 'name="robots" content="noindex"' in read(path):
-                with self.subTest(page=path.name):
-                    self.assertIn(f"`{path.name}`", checklist)
+    def test_ci_runs_the_readme_test_command(self):
+        ci = read(ROOT / ".github" / "workflows" / "ci.yml")
+        self.assertIn("-m unittest discover -s tests", read(ROOT / "README.md"))
+        self.assertIn("-m unittest discover -s tests", ci)
+        for trigger in ("push:", "branches: [dev, main]", "pull_request:"):
+            with self.subTest(trigger=trigger):
+                self.assertIn(trigger, ci)
+        self.assertIn("`.github/workflows/ci.yml`", self.guide)
 
     def test_privacy_page_names_the_current_host(self):
         self.assertIn("hosted on GitHub Pages", read(ROOT / "privacy.html"))
