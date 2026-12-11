@@ -22,13 +22,16 @@ and personal business assistant for Canadian independent business owners.
 /
 ├── index.html              # page shell: head, header, hero, problems, footer
 ├── sections/               # one HTML file per later section, loaded into index.html
+├── privacy.html            # placeholder privacy page
+├── terms.html              # placeholder terms of use page
 ├── css/
 │   ├── tokens.css          # design tokens: colours, type, spacing, motion
 │   ├── base.css            # reset, typography, layout and accessibility helpers
-│   └── components/         # buttons, header, hero, cards, features, demos, pricing, trust, forms
+│   └── components/         # buttons, header, hero, cards, features, demos, pricing, trust, forms, footer
 ├── js/
 │   ├── main.js             # entry point: loads sections and data, renders them
 │   ├── sections.js         # fills the section shells from sections/
+│   ├── site.js             # shared by every page: loads data and applies the brand name
 │   ├── choices.js          # shared single-choice behaviour for every demo
 │   ├── calculator.js       # productivity savings calculator
 │   ├── pilot-form.js       # pilot interest form checks (not connected to any service yet)
@@ -97,6 +100,7 @@ The suite checks:
 - pricing and calculator (brief prices, labelled fields, no checkout, honest result text)
 - pilot form (brief fields in order, labels, no sensitive questions, nothing sent, honest message)
 - about and contact (brief vision, themes and categories, no invented people, unverified emails labelled)
+- privacy and terms pages, footer, no trackers or cookies, preview hidden from search engines
 - the file-size rule below
 
 ## Build plan
@@ -112,7 +116,7 @@ The site is built and reviewed one module at a time.
 | 5 | Interactive demos (simulated) | Done, in review |
 | 6 | Industries, pricing, Canadian impact, technology and trust | Done, in review |
 | 7 | Pilot form, About and Contact | Done, in review |
-| 8 | Footer, Privacy and Terms, responsive, accessibility and quality pass | Planned |
+| 8 | Footer, Privacy and Terms, responsive, accessibility and quality pass | Done, in review |
 | 9 | Publish: client preview link and publishing guide | Planned |
 
 The client reviews the visual design after module 3, before the remaining modules are built.

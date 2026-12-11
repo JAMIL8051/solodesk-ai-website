@@ -15,25 +15,10 @@ import { renderCheckList, renderFeatureCards } from "./render-features.js";
 import { renderAreas, renderContacts, renderIndustryCards, renderPlans, renderQuestions } from "./render-sections.js";
 import { choiceResponse, renderCards, renderChips, renderHeroDemo } from "./render.js";
 import { loadSections, scrollToHash } from "./sections.js";
+import { applyBrand, loadJson } from "./site.js";
 
 document.documentElement.classList.add("js");
 initNav();
-
-async function loadJson(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
-  return response.json();
-}
-
-/** Replace the brand name everywhere it is marked with data-brand, and in the tab title. */
-function applyBrand(name) {
-  const elements = document.querySelectorAll("[data-brand]");
-  const previous = elements.length ? elements[0].textContent : "";
-  elements.forEach((element) => {
-    element.textContent = name;
-  });
-  if (previous) document.title = document.title.replace(previous, name);
-}
 
 function fill(selector, html) {
   const target = document.querySelector(selector);

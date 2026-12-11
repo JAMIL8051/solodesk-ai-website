@@ -6,6 +6,12 @@
   <title>SoloDesk AI | AI Receptionist for Canadian Independent Businesses</title>
   <meta name="description" content="SoloDesk AI is a proposed AI receptionist and business assistant for Canadian independent business owners. Currently in development.">
   <meta name="theme-color" content="#10243A">
+  <!-- Link previews when the address is shared in email or chat. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SoloDesk AI | AI Receptionist for Canadian Independent Businesses">
+  <meta property="og:description" content="A proposed AI receptionist and business assistant for Canadian independent business owners. In development; every demo is simulated.">
+  <!-- Preview only: remove at launch so search engines can list the site. -->
+  <meta name="robots" content="noindex">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +29,7 @@
   <link rel="stylesheet" href="css/components/pricing.css">
   <link rel="stylesheet" href="css/components/trust.css">
   <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/footer.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -113,9 +120,22 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container stack">
-      <p class="small"><strong>Product status:</strong> <span data-brand>SoloDesk AI</span> is a working name and the product is in development. Features, pricing and workflows described on this site are proposed and subject to pilot validation.</p>
-      <p class="small"><a href="#top">Back to top</a></p>
+    <div class="container footer">
+      <div class="footer__about">
+        <p class="footer__brand"><span data-brand>SoloDesk AI</span></p>
+        <p class="small">A proposed AI receptionist and business assistant for Canadian independent businesses. Vancouver, British Columbia.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <ul class="footer__links" role="list">
+          <li><a href="#pilot">Pilot Program</a></li>
+          <li><a href="#technology">Technology and Trust</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </nav>
+      <p class="small footer__status"><strong>Product status:</strong> <span data-brand>SoloDesk AI</span> is a working name and the product is in development. Features, pricing and workflows described on this site are proposed and subject to pilot validation. All demonstrations are simulated and use fictional data.</p>
+      <p class="small footer__top"><a href="#top">Back to top</a></p>
     </div>
   </footer>
 </body>

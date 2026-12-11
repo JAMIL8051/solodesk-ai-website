@@ -13,7 +13,7 @@ SAFE_NAMES = {
     "detail", "PENDING_CONTACT",
 }
 MODULES = {
-    "main.js", "nav.js", "choices.js", "sections.js", "calculator.js", "pilot-form.js",
+    "main.js", "nav.js", "choices.js", "sections.js", "calculator.js", "pilot-form.js", "site.js",
     "render.js", "render-features.js", "render-demos.js", "render-sections.js",
 }
 
@@ -42,7 +42,7 @@ class JsModuleTest(unittest.TestCase):
     def test_imported_names_are_exported(self):
         for name, src in self.sources.items():
             for names, target in re.findall(r'import\s*\{([^}]*)\}\s*from\s*"\./([^"]+)"', src):
-                exported = set(re.findall(r"export function (\w+)", self.sources[target]))
+                exported = set(re.findall(r"export (?:async )?function (\w+)", self.sources[target]))
                 for imported in filter(None, (n.strip() for n in names.split(","))):
                     with self.subTest(module=name, name=imported):
                         self.assertIn(imported, exported)

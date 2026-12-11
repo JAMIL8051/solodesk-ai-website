@@ -1,0 +1,57 @@
+/* =========================================================
+   Site footer and simple text pages
+   The footer on every page, plus the layout of the
+   Privacy and Terms placeholder pages.
+   ========================================================= */
+
+/* ---- Footer ---- */
+.footer {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+}
+
+@media (min-width: 48rem) {
+  .footer { grid-template-columns: minmax(0, 1fr) auto; }
+  .footer__status,
+  .footer__top { grid-column: 1 / -1; }
+}
+
+.footer__brand {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-extrabold);
+}
+
+.footer__about { display: grid; gap: var(--space-2); }
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+/* Taller link boxes make each footer link an easy touch target. */
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: var(--weight-semibold);
+}
+
+/* ---- Simple text pages (Privacy, Terms) ---- */
+.page-header__back { margin-left: auto; }
+
+.text-page { max-width: var(--measure); }
+
+.text-page h2 {
+  margin-top: var(--space-7);
+  font-size: var(--text-2xl);
+}
+
+.text-page ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}

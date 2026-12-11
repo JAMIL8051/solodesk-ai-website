@@ -27,7 +27,7 @@ class IndexPageTest(unittest.TestCase):
         self.assertLessEqual(len(descriptions[0]["content"]), 160)
 
     def test_each_landmark_appears_once(self):
-        for tag in ("header", "main", "footer", "nav"):
+        for tag in ("header", "main", "footer"):
             with self.subTest(landmark=tag):
                 self.assertEqual(len(self.page.find(tag)), 1)
 

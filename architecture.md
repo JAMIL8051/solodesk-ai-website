@@ -73,6 +73,7 @@ The site runs entirely in the browser. The only planned outside link is the pilo
 ├── js/
 │   ├── main.js           # boot: loads sections and data, renders them, starts demos
 │   ├── sections.js       # fills section shells from sections/
+│   ├── site.js           # shared by every page: data loading and brand name
 │   ├── choices.js        # shared single-choice behaviour for demos
 │   ├── nav.js            # mobile menu
 │   └── render*.js        # pure functions: data → escaped HTML, one file per area
