@@ -24,12 +24,13 @@ and personal business assistant for Canadian independent business owners.
 ├── css/
 │   ├── tokens.css          # design tokens: colours, type, spacing, motion
 │   ├── base.css            # reset, typography, layout and accessibility helpers
-│   └── components/         # buttons, header, hero, cards
+│   └── components/         # buttons, header, hero, cards, features
 ├── js/
 │   ├── main.js             # entry point: loads data, renders sections
 │   ├── nav.js              # mobile menu
+│   ├── render-features.js  # solution and feature sections
 │   └── render.js           # pure functions: data → escaped HTML
-├── data/                   # JSON content: site config, problems, hero demo
+├── data/                   # JSON content: site config, problems, demos, features
 ├── assets/icons/           # favicon and SVG icon sprite
 ├── tests/                  # unittest suite
 ├── architecture.md         # high-level architecture overview
@@ -50,6 +51,7 @@ Most text that changes often lives in `data/`, not in the HTML:
 - `data/site.json`: brand name (it updates every `<span data-brand>`) and status labels
 - `data/problems.json`: problem cards and customer types
 - `data/hero-demo.json`: the simulated call in the hero
+- `data/solution.json`: the six capabilities, signature features and standard features
 
 ## Preview locally
 
@@ -88,7 +90,7 @@ The site is built and reviewed one module at a time.
 | 1 | Foundation: page shell, design tokens, base styles | Done, in review |
 | 2 | Header and navigation: brand config, mobile menu | Done, in review |
 | 3 | Hero (with simulated call) and problem section | Done, in review |
-| 4 | Our solution and features | Planned |
+| 4 | Our solution and features | Done, in review |
 | 5 | Interactive demos (simulated) | Planned |
 | 6 | Industries, pricing, Canadian impact, technology and trust | Planned |
 | 7 | Pilot form, About, Contact, footer, Privacy and Terms | Planned |

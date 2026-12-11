@@ -20,15 +20,15 @@ export function icon(name) {
   return `<svg class="icon" aria-hidden="true" focusable="false"><use href="${SPRITE}#${escapeHtml(name)}"></use></svg>`;
 }
 
-/** Problem cards for the problem section. */
-export function renderProblems(problems) {
-  return problems
+/** Simple cards with an icon, a title and a sentence: problems, capabilities and more. */
+export function renderCards(cards) {
+  return cards
     .map(
-      (problem) => `
+      (card) => `
       <li class="card">
-        <span class="card__icon">${icon(problem.icon)}</span>
-        <h3 class="card__title">${escapeHtml(problem.title)}</h3>
-        <p>${escapeHtml(problem.text)}</p>
+        <span class="card__icon">${icon(card.icon)}</span>
+        <h3 class="card__title">${escapeHtml(card.title)}</h3>
+        <p>${escapeHtml(card.text)}</p>
       </li>`,
     )
     .join("");

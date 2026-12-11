@@ -1,10 +1,12 @@
 /**
  * Entry point.
- * Starts the navigation, then loads the content files in data/ and
- * renders the data-driven parts of the page.
+ * Starts the navigation, then loads each content file in data/ and renders
+ * its part of the page. Parts load independently, so one missing file never
+ * blanks the rest of the page.
  */
 import { initNav } from "./nav.js";
-import { choiceResponse, renderChips, renderHeroDemo, renderProblems } from "./render.js";
+import { renderCheckList, renderFeatureCards } from "./render-features.js";
+import { choiceResponse, renderCards, renderChips, renderHeroDemo } from "./render.js";
 
 document.documentElement.classList.add("js");
 initNav();
@@ -47,21 +49,32 @@ function mountHeroDemo(demo) {
   });
 }
 
-async function start() {
-  try {
-    const [site, problems, demo] = await Promise.all([
-      loadJson("data/site.json"),
-      loadJson("data/problems.json"),
-      loadJson("data/hero-demo.json"),
-    ]);
-    applyBrand(site.brandName);
-    fill("[data-problems]", renderProblems(problems.problems));
-    fill("[data-customer-types]", renderChips(problems.customerTypes));
-    mountHeroDemo(demo);
-  } catch (error) {
-    console.error(error);
-    fill("[data-hero-demo]", '<p class="placeholder-note">The simulated example could not be loaded.</p>');
-  }
+function mountProblems(data) {
+  fill("[data-problems]", renderCards(data.problems));
+  fill("[data-customer-types]", renderChips(data.customerTypes));
 }
 
-start();
+function mountSolution(data) {
+  fill("[data-capabilities]", renderCards(data.capabilities));
+  fill("[data-signature-features]", renderFeatureCards(data.signature));
+  fill("[data-standard-features]", renderCheckList(data.standard));
+}
+
+/** Each data file and the function that renders it. `fallback` shows a note if it fails. */
+const PARTS = [
+  { path: "data/site.json", mount: (site) => applyBrand(site.brandName) },
+  { path: "data/problems.json", mount: mountProblems },
+  { path: "data/hero-demo.json", mount: mountHeroDemo, fallback: "[data-hero-demo]" },
+  { path: "data/solution.json", mount: mountSolution },
+];
+
+const LOAD_ERROR = '<p class="placeholder-note">This simulated example could not be loaded.</p>';
+
+PARTS.forEach(({ path, mount, fallback }) => {
+  loadJson(path)
+    .then(mount)
+    .catch((error) => {
+      console.error(error);
+      if (fallback) fill(fallback, LOAD_ERROR);
+    });
+});

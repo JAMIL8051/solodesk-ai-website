@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    { "icon": "phone", "title": "AI Receptionist", "text": "Answers and handles routine customer calls on your existing business number." },
+    { "icon": "clipboard", "title": "AI Job Assistant", "text": "Gathers the information you need to understand a potential job." },
+    { "icon": "calendar", "title": "AI Scheduling Assistant", "text": "Helps organize appointments, changes and cancellations." },
+    { "icon": "repeat", "title": "AI Follow-Up Assistant", "text": "Helps manage the customer follow-ups you approve." },
+    { "icon": "briefcase", "title": "AI Personal Business Assistant", "text": "Helps you keep on top of routine business tasks." },
+    { "icon": "chart", "title": "AI Business Productivity Intelligence", "text": "Summarizes activity and points out possible productivity improvements." }
+  ],
+  "signature": [
+    { "icon": "message", "title": "No-App Business Management", "core": true, "text": "Handle routine business tasks by phone call and text message, without installing or learning complicated software." },
+    { "icon": "mic", "title": "Talk-to-Your-Receptionist", "core": true, "text": "Once it has confirmed it is you, give the assistant approved instructions in everyday language." },
+    { "icon": "clipboard", "title": "AI Job-Ready Intake", "core": true, "text": "Turn each customer conversation into a structured service request with the details your trade needs." },
+    { "icon": "list", "title": "Missed Opportunity Recovery", "core": true, "text": "Keep track of unanswered inquiries, outstanding quotes and bookings that were never completed." },
+    { "icon": "chart", "title": "Small Business Productivity Intelligence", "core": true, "text": "Measure administrative time saved, faster responses and confirmed outcomes over time." },
+    { "icon": "camera", "title": "Smart Photo and Document Collection", "text": "Ask customers for photos, videos or documents through secure upload links before you visit." },
+    { "icon": "moon", "title": "Smart Availability Modes", "text": "Tell callers what to expect when you are busy, booked up or away.", "modes": ["Normal", "Working", "Fully booked", "After-hours", "Vacation", "Emergency-only"] },
+    { "icon": "map-pin", "title": "Smart Service Area Protection", "text": "Check each caller's location against the service areas you approve." },
+    { "icon": "file", "title": "AI Quotation Assistant", "text": "Prepare preliminary quotes from pricing rules you set, sent only with your authorization." },
+    { "icon": "clock", "title": "Smart Waiting List", "text": "Offer cancelled appointments to suitable customers who are waiting for an opening." },
+    { "icon": "repeat", "title": "Automatic Customer Follow-Up", "text": "Send only the follow-up messages you have allowed, such as confirmations and check-ins." },
+    { "icon": "globe", "title": "Customer Language Bridge", "text": "Support customer conversations in several languages, with summaries translated for you." },
+    { "icon": "layers", "title": "AI Business Memory", "text": "Keep authorized customer histories and service details ready for the next call." },
+    { "icon": "shield", "title": "Personal Number Protection", "text": "Help keep business and personal calls apart using supported telephone routing." },
+    { "icon": "sun", "title": "AI Daily Business Briefing", "text": "Start the day with a short summary of appointments, new inquiries and open tasks." }
+  ],
+  "standard": [
+    "24/7 AI telephone answering",
+    "Works with your existing business number",
+    "Natural customer conversations",
+    "Personalized greetings",
+    "Business knowledge base you provide",
+    "Customer information capture",
+    "Returning customer recognition",
+    "Call screening",
+    "Transfers to a person",
+    "Urgent request escalation",
+    "Automated call summaries",
+    "Multilingual communication",
+    "Several calls at the same time",
+    "Custom business hours",
+    "Appointment scheduling",
+    "Cancellations and rescheduling",
+    "Customer confirmations",
+    "Appointment reminders"
+  ]
+}
