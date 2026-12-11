@@ -7,11 +7,12 @@
 import { renderPlanOptions, wireCalculator } from "./calculator.js";
 import { wireChoices } from "./choices.js";
 import { initNav } from "./nav.js";
+import { wirePilotForm } from "./pilot-form.js";
 import {
   renderChoiceDemo, renderConversation, renderMode, renderOwnerOutcome, renderReport, renderSms, renderWorkflow,
 } from "./render-demos.js";
 import { renderCheckList, renderFeatureCards } from "./render-features.js";
-import { renderAreas, renderIndustryCards, renderPlans, renderQuestions } from "./render-sections.js";
+import { renderAreas, renderContacts, renderIndustryCards, renderPlans, renderQuestions } from "./render-sections.js";
 import { choiceResponse, renderCards, renderChips, renderHeroDemo } from "./render.js";
 import { loadSections, scrollToHash } from "./sections.js";
 
@@ -110,6 +111,8 @@ const PARTS = [
   { path: "data/industries.json", mount: mountIndustries, fallback: '[data-demo="industry"]' },
   { path: "data/pricing.json", mount: mountPricing, fallback: "[data-calc-result]" },
   { path: "data/impact.json", mount: mountImpact },
+  { path: "data/about.json", mount: (data) => fill("[data-themes]", renderCards(data.themes)) },
+  { path: "data/contact.json", mount: (data) => fill("[data-contacts]", renderContacts(data.categories)) },
 ];
 
 const LOAD_ERROR = '<p class="placeholder-note">This simulated example could not be loaded.</p>';
@@ -126,6 +129,8 @@ function loadPart({ path, mount, fallback }) {
 /** Sections first (they hold the containers), then every data part in parallel. */
 async function start() {
   await loadSections();
+  const pilotForm = document.querySelector("[data-pilot-form]");
+  if (pilotForm) wirePilotForm(pilotForm);
   await Promise.all(PARTS.map(loadPart));
   scrollToHash();
 }

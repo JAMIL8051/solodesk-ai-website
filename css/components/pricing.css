@@ -65,27 +65,7 @@
   gap: var(--space-4);
 }
 
-.field {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-}
-
-.field label {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-/* Field borders use the control colour, which keeps 3:1 contrast. */
-.field input,
-.field select {
-  min-height: 2.75rem;
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
-}
-
+/* Field styles (.field) live in forms.css. */
 .calculator__result {
   display: grid;
   gap: var(--space-1);

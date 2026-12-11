@@ -79,7 +79,7 @@ class PricingTest(unittest.TestCase):
         self.assertIn("Details to be determined", self.pricing)
 
     def test_every_calculator_field_has_a_label(self):
-        fields = [a for t, a in self.page.elements if t in ("input", "select") and "id" in a]
+        fields = [a for t, a in self.page.elements if t in ("input", "select") and a.get("id", "").startswith("calc-")]
         labels = {a.get("for") for a in self.page.find("label")}
         self.assertEqual(len(fields), 3)
         for field in fields:

@@ -1,6 +1,6 @@
 /**
- * Pure functions for the Industries, Pricing, Canadian Impact and
- * Technology sections. Every value from a data file is escaped.
+ * Pure functions for the Industries, Pricing, Canadian Impact, Technology
+ * and Contact sections. Every value from a data file is escaped.
  */
 import { formatCad } from "./calculator.js";
 import { renderCheckList } from "./render-features.js";
@@ -8,6 +8,9 @@ import { escapeHtml, icon } from "./render.js";
 
 /** Shown on every plan: prices are not final. */
 const PRELIMINARY = "Preliminary";
+
+/** Shown until a contact address is verified and added to data/contact.json. */
+const PENDING_CONTACT = "To be confirmed";
 
 /** One card per industry: a typical challenge and how the product could help. */
 export function renderIndustryCards(industries) {
@@ -62,5 +65,23 @@ export function renderAreas(areas) {
       (area) =>
         `<li class="area"><span>${escapeHtml(area.name)}</span><span class="tag tag--quiet">${escapeHtml(area.status)}</span></li>`,
     )
+    .join("");
+}
+
+/** One card per contact category. An empty email shows that it is not confirmed yet. */
+export function renderContacts(categories) {
+  return categories
+    .map((category) => {
+      const detail = category.email
+        ? `<a href="mailto:${escapeHtml(category.email)}">${escapeHtml(category.email)}</a>`
+        : `<span class="tag tag--quiet">${PENDING_CONTACT}</span>`;
+      return `
+      <li class="card">
+        <span class="card__icon">${icon(category.icon)}</span>
+        <h3 class="card__title">${escapeHtml(category.title)}</h3>
+        <p>${escapeHtml(category.text)}</p>
+        <p class="contact-detail"><span class="card__label">Email</span>${detail}</p>
+      </li>`;
+    })
     .join("");
 }

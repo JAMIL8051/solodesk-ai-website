@@ -25,16 +25,17 @@ and personal business assistant for Canadian independent business owners.
 ├── css/
 │   ├── tokens.css          # design tokens: colours, type, spacing, motion
 │   ├── base.css            # reset, typography, layout and accessibility helpers
-│   └── components/         # buttons, header, hero, cards, features, demos, pricing, trust
+│   └── components/         # buttons, header, hero, cards, features, demos, pricing, trust, forms
 ├── js/
 │   ├── main.js             # entry point: loads sections and data, renders them
 │   ├── sections.js         # fills the section shells from sections/
 │   ├── choices.js          # shared single-choice behaviour for every demo
 │   ├── calculator.js       # productivity savings calculator
+│   ├── pilot-form.js       # pilot interest form checks (not connected to any service yet)
 │   ├── nav.js              # mobile menu
 │   ├── render-features.js  # solution and feature sections
 │   ├── render-demos.js     # how-it-works workflow and simulated demos
-│   ├── render-sections.js  # industries, pricing, impact and technology
+│   ├── render-sections.js  # industries, pricing, impact, technology and contact
 │   └── render.js           # pure functions: data → escaped HTML
 ├── data/                   # JSON content: site config, problems, demos, features
 ├── assets/icons/           # favicon and SVG icon sprite
@@ -62,6 +63,8 @@ Most text that changes often lives in `data/`, not in the HTML:
 - `data/industries.json`: industry cards and the sample intake questions
 - `data/pricing.json`: plans, prices and voice minutes (also used by the calculator)
 - `data/impact.json`: Canadian impact goals, development areas and their status, trust principles
+- `data/about.json`: the five themes in the About section
+- `data/contact.json`: contact categories; add each verified email address here (blank shows "To be confirmed")
 - `sections/*.html`: headings and introductions of each section after the problem section
 
 ## Preview locally
@@ -92,6 +95,8 @@ The suite checks:
 - section files (every shell has a file, headings line up, loaded before data)
 - JavaScript modules (imports, data paths, escaping of every inserted value)
 - pricing and calculator (brief prices, labelled fields, no checkout, honest result text)
+- pilot form (brief fields in order, labels, no sensitive questions, nothing sent, honest message)
+- about and contact (brief vision, themes and categories, no invented people, unverified emails labelled)
 - the file-size rule below
 
 ## Build plan
@@ -106,8 +111,9 @@ The site is built and reviewed one module at a time.
 | 4 | Our solution and features | Done, in review |
 | 5 | Interactive demos (simulated) | Done, in review |
 | 6 | Industries, pricing, Canadian impact, technology and trust | Done, in review |
-| 7 | Pilot form, About, Contact, footer, Privacy and Terms | Planned |
-| 8 | Responsive, accessibility and quality pass, then publish | Planned |
+| 7 | Pilot form, About and Contact | Done, in review |
+| 8 | Footer, Privacy and Terms, responsive, accessibility and quality pass | Planned |
+| 9 | Publish: client preview link and publishing guide | Planned |
 
 The client reviews the visual design after module 3, before the remaining modules are built.
 

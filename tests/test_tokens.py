@@ -38,6 +38,9 @@ CONTRAST_PAIRS = [
     ("--color-focus", "--color-surface-tint", 3.0, "focus outline on mint"),
     ("--color-focus-on-dark", "--color-surface-dark", 3.0, "focus outline on dark"),
     ("--color-control-border", "--color-surface", 3.0, "form field borders"),
+    ("--color-error", "--color-surface", 4.5, "form error messages"),
+    ("--color-error", "--color-bg", 4.5, "form error messages on the page"),
+    ("--color-text", "--color-error-surface", 4.5, "error summary text"),
 ]
 
 

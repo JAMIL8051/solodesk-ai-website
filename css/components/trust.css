@@ -1,5 +1,5 @@
 /* =========================================================
-   Industries, Canadian impact, technology and trust
+   Industries, Canadian impact, technology, trust and contact
    Industry card labels, intake questions, goal boxes and
    the list of planned development areas.
    ========================================================= */
@@ -57,4 +57,11 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
+}
+
+/* ---- Contact cards: label above the address or its pending tag ---- */
+.contact-detail {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
 }

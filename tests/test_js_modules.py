@@ -10,9 +10,10 @@ SAFE_CALLS = ("escapeHtml(", "icon(", "step(", "render")
 SAFE_NAMES = {
     "fields", "choices", "body", "SPRITE", "items", "CORE_LABEL", "modifier", "tag", "modes",
     "extra", "lines", "metrics", "selected", "warning", "includes", "PRELIMINARY",
+    "detail", "PENDING_CONTACT",
 }
 MODULES = {
-    "main.js", "nav.js", "choices.js", "sections.js", "calculator.js",
+    "main.js", "nav.js", "choices.js", "sections.js", "calculator.js", "pilot-form.js",
     "render.js", "render-features.js", "render-demos.js", "render-sections.js",
 }
 
