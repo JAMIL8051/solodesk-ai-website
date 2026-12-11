@@ -18,7 +18,7 @@ Audiences: business owners, pilot customers, government and innovation bodies, i
 | Content | No invented people, testimonials, endorsements, certifications or results |
 | Editing | A beginner can edit it, and the brand name can be swapped in one place |
 | Quality | WCAG 2.2 AA practices, fast loading, works on desktop, tablet and mobile |
-| Hosting | GitHub repo deployed to Cloudflare Pages |
+| Hosting | GitHub Pages preview today; Cloudflare Pages planned for launch (see PUBLISHING.md) |
 
 ## 3. System overview
 

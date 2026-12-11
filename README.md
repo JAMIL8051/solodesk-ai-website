@@ -3,7 +3,7 @@
 A lightweight, responsive marketing website for **SoloDesk AI**, a proposed AI receptionist
 and personal business assistant for Canadian independent business owners.
 
-**Live preview:** https://jamil8051.github.io/solodesk-ai-website/ (published from the `dev` branch)
+**Live preview:** https://jamil8051.github.io/solodesk-ai/ (published from the `dev` branch)
 
 > **Product status:** SoloDesk AI is a working name, and the product is **in development**.
 > Every feature, workflow and price on this site is proposed and subject to pilot validation.
@@ -44,10 +44,12 @@ and personal business assistant for Canadian independent business owners.
 ├── assets/icons/           # favicon and SVG icon sprite
 ├── tests/                  # unittest suite
 ├── architecture.md         # high-level architecture overview
+├── PUBLISHING.md           # step-by-step publishing and launch guide
 └── README.md
 ```
 
-See [architecture.md](architecture.md) for the full picture.
+See [architecture.md](architecture.md) for the full picture, and [PUBLISHING.md](PUBLISHING.md)
+for how to publish, update and launch the site.
 
 ## Branches
 
@@ -101,6 +103,7 @@ The suite checks:
 - pilot form (brief fields in order, labels, no sensitive questions, nothing sent, honest message)
 - about and contact (brief vision, themes and categories, no invented people, unverified emails labelled)
 - privacy and terms pages, footer, no trackers or cookies, preview hidden from search engines
+- publishing (one preview address everywhere, relative links only, the guide names real files)
 - the file-size rule below
 
 ## Build plan
@@ -117,7 +120,7 @@ The site is built and reviewed one module at a time.
 | 6 | Industries, pricing, Canadian impact, technology and trust | Done, in review |
 | 7 | Pilot form, About and Contact | Done, in review |
 | 8 | Footer, Privacy and Terms, responsive, accessibility and quality pass | Done, in review |
-| 9 | Publish: client preview link and publishing guide | Planned |
+| 9 | Publish: client preview link and publishing guide | Done, in review |
 
 The client reviews the visual design after module 3, before the remaining modules are built.
 
