@@ -62,7 +62,8 @@ The site runs entirely in the browser. The only planned outside link is the pilo
 
 ```
 /
-├── index.html            # single page with anchored sections
+├── index.html            # page shell: head, header, hero, problems, footer
+├── sections/             # one HTML fragment per later section, loaded by js/sections.js
 ├── privacy.html          # placeholder
 ├── terms.html            # placeholder
 ├── css/
@@ -70,9 +71,11 @@ The site runs entirely in the browser. The only planned outside link is the pilo
 │   ├── base.css          # reset, typography, accessibility (focus and contrast)
 │   └── components/       # one file per component: nav, hero, cards, demos, pricing, forms
 ├── js/
-│   ├── main.js           # boot: loads data, renders sections, starts demos
+│   ├── main.js           # boot: loads sections and data, renders them, starts demos
+│   ├── sections.js       # fills section shells from sections/
+│   ├── choices.js        # shared single-choice behaviour for demos
 │   ├── nav.js            # mobile menu
-│   └── render.js         # pure functions: data → escaped HTML
+│   └── render*.js        # pure functions: data → escaped HTML, one file per area
 ├── data/                 # JSON content: site config (brand name, labels), problems, demo scripts
 ├── assets/icons/         # favicon and SVG icon sprite
 └── tests/                # Python unittest suite (stdlib only)
@@ -101,7 +104,7 @@ Each demo follows the same pattern: **data file → small JS module → card on 
 
 ## 8. Cross-cutting concerns
 
-- **Status honesty:** a shared label set (`Proposed`, `In development`, `Simulated`, `Preliminary pricing`) defined in `config.js` and used everywhere.
+- **Status honesty:** a shared label set (`Proposed`, `In development`, `Simulated`, `Preliminary pricing`) defined in `data/site.json` and used everywhere.
 - **Accessibility:** keyboard-operable controls, visible focus, contrast-checked palette, alt text, labelled forms. No certification claim.
 - **Performance:** no frameworks, system font fallbacks, SVG only, minimal and restrained animation.
 - **Replaceability:** brand name, contact details and prices live in config and data files, not scattered through the copy.

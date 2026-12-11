@@ -20,15 +20,19 @@ and personal business assistant for Canadian independent business owners.
 
 ```
 /
-├── index.html              # single page with anchored sections
+├── index.html              # page shell: head, header, hero, problems, footer
+├── sections/               # one HTML file per later section, loaded into index.html
 ├── css/
 │   ├── tokens.css          # design tokens: colours, type, spacing, motion
 │   ├── base.css            # reset, typography, layout and accessibility helpers
-│   └── components/         # buttons, header, hero, cards, features
+│   └── components/         # buttons, header, hero, cards, features, demos
 ├── js/
-│   ├── main.js             # entry point: loads data, renders sections
+│   ├── main.js             # entry point: loads sections and data, renders them
+│   ├── sections.js         # fills the section shells from sections/
+│   ├── choices.js          # shared single-choice behaviour for every demo
 │   ├── nav.js              # mobile menu
 │   ├── render-features.js  # solution and feature sections
+│   ├── render-demos.js     # how-it-works workflow and simulated demos
 │   └── render.js           # pure functions: data → escaped HTML
 ├── data/                   # JSON content: site config, problems, demos, features
 ├── assets/icons/           # favicon and SVG icon sprite
@@ -52,6 +56,8 @@ Most text that changes often lives in `data/`, not in the HTML:
 - `data/problems.json`: problem cards and customer types
 - `data/hero-demo.json`: the simulated call in the hero
 - `data/solution.json`: the six capabilities, signature features and standard features
+- `data/demos.json`: the workflow steps and the simulated demos (calls, owner texts, modes, report)
+- `sections/*.html`: headings and introductions of each section after the problem section
 
 ## Preview locally
 
@@ -91,7 +97,7 @@ The site is built and reviewed one module at a time.
 | 2 | Header and navigation: brand config, mobile menu | Done, in review |
 | 3 | Hero (with simulated call) and problem section | Done, in review |
 | 4 | Our solution and features | Done, in review |
-| 5 | Interactive demos (simulated) | Planned |
+| 5 | Interactive demos (simulated) | Done, in review |
 | 6 | Industries, pricing, Canadian impact, technology and trust | Planned |
 | 7 | Pilot form, About, Contact, footer, Privacy and Terms | Planned |
 | 8 | Responsive, accessibility and quality pass, then publish | Planned |

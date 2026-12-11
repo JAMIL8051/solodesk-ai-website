@@ -58,9 +58,20 @@ def parse(html):
     return page
 
 
+SECTION_SHELL = re.compile(r'(<section [^>]*data-section="([\w-]+)"[^>]*>)</section>')
+
+
+def assemble(html):
+    """Put each sections/<name>.html file into its empty shell, as js/sections.js does."""
+    def include(match):
+        part = (ROOT / "sections" / f"{match.group(2)}.html").read_text(encoding="utf-8")
+        return f"{match.group(1)}\n{part}</section>"
+    return SECTION_SHELL.sub(include, html)
+
+
 def load_page(name="index.html"):
-    """Return (raw html, parsed page) for a file in the project root."""
-    html = (ROOT / name).read_text(encoding="utf-8")
+    """Return (html, parsed page) for a file in the project root, sections included."""
+    html = assemble((ROOT / name).read_text(encoding="utf-8"))
     return html, parse(html)
 
 

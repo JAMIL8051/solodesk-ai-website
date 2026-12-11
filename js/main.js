@@ -1,12 +1,17 @@
 /**
  * Entry point.
- * Starts the navigation, then loads each content file in data/ and renders
- * its part of the page. Parts load independently, so one missing file never
- * blanks the rest of the page.
+ * Starts the navigation, fills the page sections from sections/, then loads
+ * each content file in data/ and renders its part of the page. Parts load
+ * independently, so one missing file never blanks the rest of the page.
  */
+import { wireChoices } from "./choices.js";
 import { initNav } from "./nav.js";
+import {
+  renderChoiceDemo, renderConversation, renderMode, renderOwnerOutcome, renderReport, renderSms, renderWorkflow,
+} from "./render-demos.js";
 import { renderCheckList, renderFeatureCards } from "./render-features.js";
 import { choiceResponse, renderCards, renderChips, renderHeroDemo } from "./render.js";
+import { loadSections, scrollToHash } from "./sections.js";
 
 document.documentElement.classList.add("js");
 initNav();
@@ -38,15 +43,29 @@ function mountHeroDemo(demo) {
   const container = fill("[data-hero-demo]", renderHeroDemo(demo));
   if (!container) return;
   const status = container.querySelector("[data-demo-status]");
-
-  container.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-choice]");
-    if (!button) return;
-    container.querySelectorAll("[data-choice]").forEach((choice) => {
-      choice.setAttribute("aria-pressed", String(choice === button));
-    });
-    status.textContent = choiceResponse(demo, button.dataset.choice);
+  wireChoices(container, (id) => {
+    status.textContent = choiceResponse(demo, id);
   });
+}
+
+/** Render one choice demo, wire its buttons and show its first choice. */
+function mountChoiceDemo(name, demo, badge, renderOutput, extra = "") {
+  const root = fill(`[data-demo="${name}"]`, renderChoiceDemo(demo, badge, extra));
+  if (!root) return;
+  const output = root.querySelector("[data-demo-output]");
+  const choose = wireChoices(root, (id) => {
+    const choice = demo.choices.find((item) => item.id === id);
+    output.innerHTML = choice ? renderOutput(choice) : "";
+  });
+  choose(demo.choices[0].id);
+}
+
+function mountDemos(data) {
+  fill("[data-workflow]", renderWorkflow(data.workflow));
+  mountChoiceDemo("receptionist", data.receptionist, data.badge, renderConversation);
+  mountChoiceDemo("owner", data.owner, data.badge, renderOwnerOutcome, renderSms(data.owner.message));
+  mountChoiceDemo("modes", data.modes, data.badge, renderMode);
+  fill('[data-demo="report"]', renderReport(data.report));
 }
 
 function mountProblems(data) {
@@ -66,15 +85,25 @@ const PARTS = [
   { path: "data/problems.json", mount: mountProblems },
   { path: "data/hero-demo.json", mount: mountHeroDemo, fallback: "[data-hero-demo]" },
   { path: "data/solution.json", mount: mountSolution },
+  { path: "data/demos.json", mount: mountDemos, fallback: "[data-demo-grid]" },
 ];
 
 const LOAD_ERROR = '<p class="placeholder-note">This simulated example could not be loaded.</p>';
 
-PARTS.forEach(({ path, mount, fallback }) => {
-  loadJson(path)
+function loadPart({ path, mount, fallback }) {
+  return loadJson(path)
     .then(mount)
     .catch((error) => {
       console.error(error);
       if (fallback) fill(fallback, LOAD_ERROR);
     });
-});
+}
+
+/** Sections first (they hold the containers), then every data part in parallel. */
+async function start() {
+  await loadSections();
+  await Promise.all(PARTS.map(loadPart));
+  scrollToHash();
+}
+
+start();

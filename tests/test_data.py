@@ -88,7 +88,8 @@ class HeroDemoDataTest(unittest.TestCase):
 class HonestContentTest(unittest.TestCase):
     def test_no_unverifiable_claims(self):
         sources = {p.name: p.read_text(encoding="utf-8").lower() for p in DATA.glob("*.json")}
-        sources["index.html"] = (ROOT / "index.html").read_text(encoding="utf-8").lower()
+        for path in [ROOT / "index.html", *(ROOT / "sections").glob("*.html")]:
+            sources[path.name] = path.read_text(encoding="utf-8").lower()
         for name, text in sources.items():
             for pattern in BANNED_CLAIMS:
                 with self.subTest(file=name, claim=pattern):

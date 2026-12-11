@@ -7,7 +7,13 @@ from html_utils import ROOT, sprite_ids
 JS = ROOT / "js"
 # Inside templates, every ${...} must be escaped, an icon, or HTML built by a helper.
 SAFE_CALLS = ("escapeHtml(", "icon(", "step(", "render")
-SAFE_NAMES = {"fields", "choices", "body", "SPRITE", "items", "CORE_LABEL", "modifier", "tag", "modes"}
+SAFE_NAMES = {
+    "fields", "choices", "body", "SPRITE", "items", "CORE_LABEL", "modifier", "tag", "modes",
+    "extra", "lines", "metrics",
+}
+MODULES = {
+    "main.js", "nav.js", "choices.js", "sections.js", "render.js", "render-features.js", "render-demos.js",
+}
 
 
 def is_safe(expression):
@@ -22,7 +28,7 @@ class JsModuleTest(unittest.TestCase):
         cls.renderers = {n: s for n, s in cls.sources.items() if n.startswith("render")}
 
     def test_expected_modules_exist(self):
-        self.assertLessEqual({"main.js", "nav.js", "render.js", "render-features.js"}, set(self.sources))
+        self.assertLessEqual(MODULES, set(self.sources))
 
     def test_relative_imports_resolve(self):
         for name, src in self.sources.items():
