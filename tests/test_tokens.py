@@ -37,6 +37,7 @@ CONTRAST_PAIRS = [
     ("--color-focus", "--color-bg", 3.0, "focus outline on light"),
     ("--color-focus", "--color-surface-tint", 3.0, "focus outline on mint"),
     ("--color-focus-on-dark", "--color-surface-dark", 3.0, "focus outline on dark"),
+    ("--color-control-border", "--color-surface", 3.0, "form field borders"),
 ]
 
 

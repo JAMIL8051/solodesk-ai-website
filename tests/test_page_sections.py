@@ -55,6 +55,10 @@ class PageSectionsTest(unittest.TestCase):
     def test_sections_load_before_data_is_rendered(self):
         self.assertLess(self.main.index("await loadSections()"), self.main.index("PARTS.map(loadPart)"))
 
+    def test_links_to_a_section_jump_there_after_loading(self):
+        self.assertIn("scrollToHash()", self.main)
+        self.assertIn('root.style.scrollBehavior = "auto"', self.loader)
+
     def test_page_explains_what_needs_javascript(self):
         self.assertIn("<noscript>", self.index)
 

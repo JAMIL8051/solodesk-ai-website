@@ -1,0 +1,29 @@
+{
+  "goals": [
+    "Improve Canadian microbusiness productivity.",
+    "Reduce administrative workloads.",
+    "Make AI accessible to entrepreneurs with limited technical knowledge.",
+    "Help independent businesses remain competitive.",
+    "Support rural and underserved business communities.",
+    "Improve entrepreneurial work-life balance.",
+    "Create potential Canadian technology employment.",
+    "Develop Canadian-owned application technology and intellectual property."
+  ],
+  "areas": [
+    { "name": "Industry-specific structured service intake", "status": "Planned" },
+    { "name": "Secure voice-based owner controls", "status": "Planned" },
+    { "name": "Business rule validation", "status": "Planned" },
+    { "name": "Workflow authorization", "status": "Planned" },
+    { "name": "Closed-loop opportunity tracking", "status": "Planned" },
+    { "name": "Cost-efficient AI deployment", "status": "Planned" },
+    { "name": "Productivity measurement", "status": "Planned" },
+    { "name": "Privacy-conscious architecture", "status": "Planned" }
+  ],
+  "principles": [
+    "Tell people when they are speaking with an AI assistant, where appropriate.",
+    "Send messages only with consent.",
+    "Keep a person in control of important decisions.",
+    "Handle information securely and carefully.",
+    "Be open about what is built and what is still in development."
+  ]
+}

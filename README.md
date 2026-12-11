@@ -25,14 +25,16 @@ and personal business assistant for Canadian independent business owners.
 ├── css/
 │   ├── tokens.css          # design tokens: colours, type, spacing, motion
 │   ├── base.css            # reset, typography, layout and accessibility helpers
-│   └── components/         # buttons, header, hero, cards, features, demos
+│   └── components/         # buttons, header, hero, cards, features, demos, pricing, trust
 ├── js/
 │   ├── main.js             # entry point: loads sections and data, renders them
 │   ├── sections.js         # fills the section shells from sections/
 │   ├── choices.js          # shared single-choice behaviour for every demo
+│   ├── calculator.js       # productivity savings calculator
 │   ├── nav.js              # mobile menu
 │   ├── render-features.js  # solution and feature sections
 │   ├── render-demos.js     # how-it-works workflow and simulated demos
+│   ├── render-sections.js  # industries, pricing, impact and technology
 │   └── render.js           # pure functions: data → escaped HTML
 ├── data/                   # JSON content: site config, problems, demos, features
 ├── assets/icons/           # favicon and SVG icon sprite
@@ -57,6 +59,9 @@ Most text that changes often lives in `data/`, not in the HTML:
 - `data/hero-demo.json`: the simulated call in the hero
 - `data/solution.json`: the six capabilities, signature features and standard features
 - `data/demos.json`: the workflow steps and the simulated demos (calls, owner texts, modes, report)
+- `data/industries.json`: industry cards and the sample intake questions
+- `data/pricing.json`: plans, prices and voice minutes (also used by the calculator)
+- `data/impact.json`: Canadian impact goals, development areas and their status, trust principles
 - `sections/*.html`: headings and introductions of each section after the problem section
 
 ## Preview locally
@@ -83,8 +88,10 @@ The suite checks:
 - design tokens (the brand palette and WCAG AA colour contrast)
 - base and component CSS (tokens only, visible focus, reduced motion, touch targets)
 - page structure and navigation (landmarks, headings, menu order, calls to action)
-- content data (required fields, icons, "simulated" labels, no unverifiable claims)
+- content data (matches the client brief, icons, "simulated" labels, no unverifiable claims)
+- section files (every shell has a file, headings line up, loaded before data)
 - JavaScript modules (imports, data paths, escaping of every inserted value)
+- pricing and calculator (brief prices, labelled fields, no checkout, honest result text)
 - the file-size rule below
 
 ## Build plan
@@ -98,7 +105,7 @@ The site is built and reviewed one module at a time.
 | 3 | Hero (with simulated call) and problem section | Done, in review |
 | 4 | Our solution and features | Done, in review |
 | 5 | Interactive demos (simulated) | Done, in review |
-| 6 | Industries, pricing, Canadian impact, technology and trust | Planned |
+| 6 | Industries, pricing, Canadian impact, technology and trust | Done, in review |
 | 7 | Pilot form, About, Contact, footer, Privacy and Terms | Planned |
 | 8 | Responsive, accessibility and quality pass, then publish | Planned |
 

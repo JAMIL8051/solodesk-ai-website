@@ -4,12 +4,14 @@
  * each content file in data/ and renders its part of the page. Parts load
  * independently, so one missing file never blanks the rest of the page.
  */
+import { renderPlanOptions, wireCalculator } from "./calculator.js";
 import { wireChoices } from "./choices.js";
 import { initNav } from "./nav.js";
 import {
   renderChoiceDemo, renderConversation, renderMode, renderOwnerOutcome, renderReport, renderSms, renderWorkflow,
 } from "./render-demos.js";
 import { renderCheckList, renderFeatureCards } from "./render-features.js";
+import { renderAreas, renderIndustryCards, renderPlans, renderQuestions } from "./render-sections.js";
 import { choiceResponse, renderCards, renderChips, renderHeroDemo } from "./render.js";
 import { loadSections, scrollToHash } from "./sections.js";
 
@@ -68,6 +70,25 @@ function mountDemos(data) {
   fill('[data-demo="report"]', renderReport(data.report));
 }
 
+function mountIndustries(data) {
+  fill("[data-industries]", renderIndustryCards(data.industries));
+  const choices = data.industries.map((industry) => ({ ...industry, label: industry.title }));
+  mountChoiceDemo("industry", { ...data.selector, choices }, data.badge, renderQuestions);
+}
+
+function mountPricing(data) {
+  fill("[data-plans]", renderPlans(data.plans));
+  fill("[data-plan-options]", renderPlanOptions(data.plans, data.calculatorPlan));
+  const form = document.querySelector("[data-calculator]");
+  if (form) wireCalculator(form);
+}
+
+function mountImpact(data) {
+  fill("[data-goals]", renderCheckList(data.goals));
+  fill("[data-areas]", renderAreas(data.areas));
+  fill("[data-principles]", renderCheckList(data.principles));
+}
+
 function mountProblems(data) {
   fill("[data-problems]", renderCards(data.problems));
   fill("[data-customer-types]", renderChips(data.customerTypes));
@@ -86,6 +107,9 @@ const PARTS = [
   { path: "data/hero-demo.json", mount: mountHeroDemo, fallback: "[data-hero-demo]" },
   { path: "data/solution.json", mount: mountSolution },
   { path: "data/demos.json", mount: mountDemos, fallback: "[data-demo-grid]" },
+  { path: "data/industries.json", mount: mountIndustries, fallback: '[data-demo="industry"]' },
+  { path: "data/pricing.json", mount: mountPricing, fallback: "[data-calc-result]" },
+  { path: "data/impact.json", mount: mountImpact },
 ];
 
 const LOAD_ERROR = '<p class="placeholder-note">This simulated example could not be loaded.</p>';

@@ -9,10 +9,11 @@ JS = ROOT / "js"
 SAFE_CALLS = ("escapeHtml(", "icon(", "step(", "render")
 SAFE_NAMES = {
     "fields", "choices", "body", "SPRITE", "items", "CORE_LABEL", "modifier", "tag", "modes",
-    "extra", "lines", "metrics",
+    "extra", "lines", "metrics", "selected", "warning", "includes", "PRELIMINARY",
 }
 MODULES = {
-    "main.js", "nav.js", "choices.js", "sections.js", "render.js", "render-features.js", "render-demos.js",
+    "main.js", "nav.js", "choices.js", "sections.js", "calculator.js",
+    "render.js", "render-features.js", "render-demos.js", "render-sections.js",
 }
 
 
@@ -25,7 +26,8 @@ class JsModuleTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sources = {p.name: p.read_text(encoding="utf-8") for p in JS.glob("*.js")}
-        cls.renderers = {n: s for n, s in cls.sources.items() if n.startswith("render")}
+        cls.renderers = {n: s for n, s in cls.sources.items()
+                         if n.startswith("render") or n == "calculator.js"}
 
     def test_expected_modules_exist(self):
         self.assertLessEqual(MODULES, set(self.sources))

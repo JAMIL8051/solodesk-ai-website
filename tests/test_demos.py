@@ -89,7 +89,7 @@ class DemoPageTest(unittest.TestCase):
 
     def test_demo_containers_exist(self):
         hooks = {a.get("data-demo") for _, a in self.page.elements if "data-demo" in a}
-        self.assertEqual(hooks, {"receptionist", "owner", "modes", "report"})
+        self.assertLessEqual({"receptionist", "owner", "modes", "report"}, hooks)
         self.assertTrue(any(t == "ol" and "data-workflow" in a for t, a in self.page.elements))
 
     def test_section_says_nothing_is_really_sent(self):

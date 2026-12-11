@@ -31,5 +31,9 @@ export function loadSections(doc = document) {
 export function scrollToHash(doc = document) {
   const id = decodeURIComponent(doc.location.hash.slice(1));
   const target = id && doc.getElementById(id);
-  if (target) target.scrollIntoView();
+  if (!target) return;
+  const root = doc.documentElement;
+  root.style.scrollBehavior = "auto"; // jump straight there; smooth scrolling is for clicks
+  target.scrollIntoView();
+  root.style.removeProperty("scroll-behavior");
 }
