@@ -1,0 +1,13 @@
+{
+  "brandName": "SoloDesk AI",
+  "brandIsWorkingName": true,
+  "location": "Vancouver, British Columbia",
+  "productStatus": "in_development",
+  "labels": {
+    "proposed": "Proposed",
+    "inDevelopment": "In development",
+    "simulated": "Simulated",
+    "fictional": "Fictional data",
+    "preliminaryPricing": "Preliminary pricing"
+  }
+}

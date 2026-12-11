@@ -16,7 +16,7 @@ REQUIRED_TOKENS = [
     "--font-body", "--font-heading", "--text-base", "--text-4xl",
     "--space-section", "--container-max", "--header-height", "--radius-md",
     "--shadow-md", "--gradient-hero", "--focus-width", "--duration-base",
-    "--z-header", "--z-skip-link",
+    "--z-header", "--z-skip-link", "--color-header-bg", "--color-border-strong",
 ]
 
 # (foreground, background, minimum ratio, purpose). 4.5 = AA text, 3.0 = AA non-text.
@@ -33,6 +33,7 @@ CONTRAST_PAIRS = [
     ("--color-on-dark", "--color-surface-dark", 4.5, "text on dark regions"),
     ("--color-on-dark-link", "--color-surface-dark", 4.5, "links on dark regions"),
     ("--color-on-accent", "--color-accent-strong", 4.5, "button labels"),
+    ("--color-on-accent", "--color-accent-hover", 4.5, "button labels on hover"),
     ("--color-focus", "--color-bg", 3.0, "focus outline on light"),
     ("--color-focus", "--color-surface-tint", 3.0, "focus outline on mint"),
     ("--color-focus-on-dark", "--color-surface-dark", 3.0, "focus outline on dark"),

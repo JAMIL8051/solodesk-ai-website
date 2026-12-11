@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_LINES = 155
-SOURCE_SUFFIXES = {".html", ".css", ".js", ".py", ".svg", ".md"}
+SOURCE_SUFFIXES = {".html", ".css", ".js", ".json", ".py", ".svg", ".md"}
 SKIP_DIRS = {".git", "__pycache__", "node_modules"}
 
 

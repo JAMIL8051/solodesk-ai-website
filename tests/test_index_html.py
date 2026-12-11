@@ -1,56 +1,19 @@
 """Structure and accessibility checks for the page shell (index.html)."""
 import re
 import unittest
-from html.parser import HTMLParser
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-BRAND = "SoloDesk AI"
+from html_utils import BRAND, ROOT, load_page
+
 PAGE_MAP = [
-    "home", "problems", "solution", "features", "how-it-works", "industries",
+    "home", "problems", "solution", "features", "industries", "how-it-works",
     "pricing", "impact", "technology", "pilot", "about", "contact",
 ]
-
-
-class PageParser(HTMLParser):
-    """Collects the few facts these tests need from one HTML document."""
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.elements = []  # (tag, attrs) in document order
-        self.ids = []
-        self.headings = []  # heading levels in document order
-        self.title = ""
-        self._in_title = False
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        self.elements.append((tag, attrs))
-        if "id" in attrs:
-            self.ids.append(attrs["id"])
-        if re.fullmatch(r"h[1-6]", tag):
-            self.headings.append(int(tag[1]))
-        self._in_title = tag == "title"
-
-    def handle_endtag(self, tag):
-        if tag == "title":
-            self._in_title = False
-
-    def handle_data(self, data):
-        if self._in_title:
-            self.title += data
-
-    def find(self, tag, **wanted):
-        return [a for t, a in self.elements
-                if t == tag and all(a.get(k) == v for k, v in wanted.items())]
 
 
 class IndexPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
-        cls.page = PageParser()
-        cls.page.feed(cls.html)
+        cls.html, cls.page = load_page()
 
     def test_document_language_is_canadian_english(self):
         self.assertEqual(self.page.find("html")[0].get("lang"), "en-CA")
@@ -64,7 +27,7 @@ class IndexPageTest(unittest.TestCase):
         self.assertLessEqual(len(descriptions[0]["content"]), 160)
 
     def test_each_landmark_appears_once(self):
-        for tag in ("header", "main", "footer"):
+        for tag in ("header", "main", "footer", "nav"):
             with self.subTest(landmark=tag):
                 self.assertEqual(len(self.page.find(tag)), 1)
 
@@ -82,7 +45,7 @@ class IndexPageTest(unittest.TestCase):
         self.assertEqual(duplicates, set())
 
     def test_skip_link_is_first_link_and_targets_main(self):
-        first_link = self.page.find("a")[0]
+        first_link = self.page.links[0]
         self.assertEqual(first_link.get("href"), "#main")
         self.assertIn("skip-link", first_link.get("class", ""))
         main = self.page.find("main")[0]
@@ -97,7 +60,7 @@ class IndexPageTest(unittest.TestCase):
                 self.assertIn(section.get("aria-labelledby"), self.page.ids)
 
     def test_in_page_links_resolve(self):
-        for link in self.page.find("a"):
+        for link in self.page.links:
             href = link.get("href", "")
             if href.startswith("#"):
                 with self.subTest(href=href):
@@ -116,11 +79,12 @@ class IndexPageTest(unittest.TestCase):
                  if not a["href"].startswith("http")]
         self.assertEqual(local[:2], ["css/tokens.css", "css/base.css"])
 
-    def test_images_are_never_loaded_from_external_urls(self):
+    def test_images_are_local_and_have_alt_text(self):
         for tag, attrs in self.page.elements:
-            if tag in ("img", "source"):
+            if tag == "img":
                 with self.subTest(src=attrs.get("src")):
                     self.assertNotRegex(attrs.get("src", ""), r"^https?:")
+                    self.assertIn("alt", attrs)
 
     def test_brand_name_in_body_is_replaceable(self):
         body = self.html.split("<body", 1)[1]

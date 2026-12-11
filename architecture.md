@@ -70,11 +70,11 @@ The site runs entirely in the browser. The only planned outside link is the pilo
 │   ├── base.css          # reset, typography, accessibility (focus and contrast)
 │   └── components/       # one file per component: nav, hero, cards, demos, pricing, forms
 ├── js/
-│   ├── config.js         # brand name, contact placeholders, status labels
-│   ├── main.js           # boot, navigation, mobile menu
-│   ├── demos/            # one small module per demo
-│   └── data/             # fictional scenarios, industries, plans
-├── assets/icons/         # SVG
+│   ├── main.js           # boot: loads data, renders sections, starts demos
+│   ├── nav.js            # mobile menu
+│   └── render.js         # pure functions: data → escaped HTML
+├── data/                 # JSON content: site config (brand name, labels), problems, demo scripts
+├── assets/icons/         # favicon and SVG icon sprite
 └── tests/                # Python unittest suite (stdlib only)
 ```
 
@@ -82,7 +82,7 @@ Every source file is kept to 155 lines or fewer so it is easy to review. A test 
 
 ## 6. Page map (`index.html` sections)
 
-`Home (hero)` → `Problems` → `Our Solution` → `Features` → `How It Works + Demos` → `Industries` → `Pricing` → `Canadian Impact` → `Technology & Trust` → `Pilot Program` → `About Us` → `Contact` → `Footer (Privacy, Terms, status disclosure)`
+`Home (hero)` → `Problems` → `Our Solution` → `Features` → `Industries` → `How It Works + Demos` → `Pricing` → `Canadian Impact` → `Technology & Trust` → `Pilot Program` → `About Us` → `Contact` → `Footer (Privacy, Terms, status disclosure)`
 
 Primary call to action: **Join Our Pilot Program**. Secondary: **Explore Our Technology**.
 

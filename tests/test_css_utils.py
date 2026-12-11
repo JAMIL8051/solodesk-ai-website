@@ -52,6 +52,10 @@ class CustomPropertyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve("--x", {"--x": "var(--y)", "--y": "var(--x)"})
 
+    def test_bem_class_names_are_not_custom_properties(self):
+        css = ".btn--primary:hover { color: var(--a); }"
+        self.assertEqual(custom_properties(css), {})
+
     def test_used_vars_ignores_fallback_values(self):
         self.assertEqual(used_vars("a { color: var(--link, #000); }"), {"--link"})
 

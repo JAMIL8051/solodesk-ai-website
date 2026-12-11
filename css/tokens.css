@@ -16,7 +16,9 @@
   --color-white: #FFFFFF;
   --color-navy-700: #1B3552;
   --color-emerald-700: #007A66; /* darker emerald that passes AA for text */
+  --color-emerald-800: #00665A; /* hover shade for primary buttons */
   --color-border: #DCE3EC;
+  --color-border-strong: #B8C4D2;
 
   /* ---- Semantic roles: components use these, not the raw palette ---- */
   --color-bg: var(--color-off-white);
@@ -28,6 +30,8 @@
   --color-link: var(--color-emerald-700);
   --color-accent: var(--color-emerald);
   --color-accent-strong: var(--color-emerald-700);
+  --color-accent-hover: var(--color-emerald-800);
+  --color-header-bg: rgb(247 249 252 / 0.92); /* off-white, slightly see-through */
   --color-on-accent: var(--color-white);
   --color-on-dark: var(--color-off-white);
   --color-on-dark-link: var(--color-mint);

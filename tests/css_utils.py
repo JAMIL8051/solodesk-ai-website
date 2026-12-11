@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CSS_DIR = ROOT / "css"
 
 _COMMENT = re.compile(r"/\*.*?\*/", re.S)
-_DECLARATION = re.compile(r"(--[\w-]+)\s*:\s*([^;]+);")
+# The look-behind stops BEM class names such as .btn--primary:hover matching.
+_DECLARATION = re.compile(r"(?<![\w-])(--[\w-]+)\s*:\s*([^;{}]+);")
 _VAR_USE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)")
 _PURE_VAR = re.compile(r"var\(\s*(--[\w-]+)\s*\)")
 _RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
