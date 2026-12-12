@@ -1,0 +1,81 @@
+<div class="container stack">
+  <p class="eyebrow">Proposed pilot program</p>
+  <h2 id="pilot-title">Join Our Pilot Program</h2>
+  <p class="lead">We are inviting independent business owners across Canada to express interest in a proposed pilot. Tell us a little about your business; we only ask for what we need to understand your interest.</p>
+  <p class="status-note" id="pilot-notice"><strong>Pilot sign-up is not open yet.</strong> Until it opens, this form checks your answers but does not send or save them.</p>
+
+  <form class="pilot-form" novalidate aria-describedby="pilot-notice" data-pilot-form>
+    <div class="pilot-form__fields">
+      <div class="field">
+        <label for="pilot-name">Full name</label>
+        <input id="pilot-name" name="name" type="text" autocomplete="name" maxlength="100" required data-error="Enter your full name.">
+      </div>
+      <div class="field">
+        <label for="pilot-business">Business name</label>
+        <input id="pilot-business" name="business" type="text" autocomplete="organization" maxlength="100" required data-error="Enter your business name.">
+      </div>
+      <div class="field">
+        <label for="pilot-industry">Industry</label>
+        <select id="pilot-industry" name="industry" required data-error="Choose your industry.">
+          <option value="">Choose an industry</option>
+          <option>Handyman services</option>
+          <option>Plumbing and electrical services</option>
+          <option>Cleaning businesses</option>
+          <option>Mobile car detailing</option>
+          <option>Landscaping</option>
+          <option>Beauty professionals</option>
+          <option>Independent driving instructors</option>
+          <option>Other microbusinesses</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pilot-location">City and province</label>
+        <p class="field__hint" id="pilot-location-hint">For example: Kelowna, BC</p>
+        <input id="pilot-location" name="location" type="text" maxlength="100" aria-describedby="pilot-location-hint" required data-error="Enter your city and province.">
+      </div>
+      <div class="field">
+        <label for="pilot-employees">Number of employees</label>
+        <select id="pilot-employees" name="employees" required data-error="Choose the number of employees.">
+          <option value="">Choose a range</option>
+          <option>None, just me</option>
+          <option>1 to 2</option>
+          <option>3 to 5</option>
+          <option>More than 5</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pilot-email">Business email</label>
+        <input id="pilot-email" name="email" type="email" autocomplete="email" maxlength="150" required data-error="Enter your business email.">
+      </div>
+      <div class="field">
+        <label for="pilot-phone">Telephone number <span class="field__optional">(optional)</span></label>
+        <input id="pilot-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="(?=(?:\D*\d){7})[0-9 \(\)+.\-]{7,20}">
+      </div>
+      <div class="field">
+        <label for="pilot-calls">Approximate monthly customer call volume</label>
+        <select id="pilot-calls" name="calls" required data-error="Choose your approximate call volume.">
+          <option value="">Choose a range</option>
+          <option>Fewer than 25 calls</option>
+          <option>25 to 100 calls</option>
+          <option>101 to 250 calls</option>
+          <option>More than 250 calls</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+      <div class="field field--wide">
+        <label for="pilot-challenge">Biggest administrative challenge <span class="field__optional">(optional)</span></label>
+        <p class="field__hint" id="pilot-challenge-hint">For example: missing calls while on a job, or following up on quotes.</p>
+        <textarea id="pilot-challenge" name="challenge" rows="4" maxlength="500" aria-describedby="pilot-challenge-hint"></textarea>
+      </div>
+      <div class="field field--wide field--check">
+        <input id="pilot-consent" name="consent" type="checkbox" required data-error="Tick the box if you agree to be contacted.">
+        <label for="pilot-consent">I agree to be contacted about the proposed pilot program.</label>
+      </div>
+    </div>
+    <div class="pilot-form__actions">
+      <button class="btn btn--primary" type="submit" aria-describedby="pilot-submit-note">Submit interest</button>
+      <p class="small" id="pilot-submit-note">Sign-up is not open yet, so nothing is sent.</p>
+    </div>
+    <p class="form-status" role="status" data-form-status></p>
+  </form>
+</div>

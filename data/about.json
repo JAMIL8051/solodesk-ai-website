@@ -1,0 +1,29 @@
+{
+  "themes": [
+    {
+      "icon": "wallet",
+      "title": "Affordability",
+      "text": "Proposed monthly plans sized for businesses of up to five people, not for large call centres."
+    },
+    {
+      "icon": "phone",
+      "title": "Accessibility",
+      "text": "Designed around the phone calls and text messages owners already use, with no new app to learn."
+    },
+    {
+      "icon": "check",
+      "title": "Simplicity",
+      "text": "Plain language, a short setup and clear choices that fit into a busy working day."
+    },
+    {
+      "icon": "shield",
+      "title": "Responsible AI",
+      "text": "Callers are told they are speaking with an AI assistant, and owners stay in control of important decisions."
+    },
+    {
+      "icon": "chart",
+      "title": "Measurable productivity",
+      "text": "Simple reports aim to show the time saved and the customer opportunities captured each week."
+    }
+  ]
+}

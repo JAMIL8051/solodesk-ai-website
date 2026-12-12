@@ -1,0 +1,122 @@
+/* =========================================================
+   Forms
+   Labelled fields shared by the savings calculator and the
+   pilot interest form, plus error and status messages.
+   ========================================================= */
+
+/* ---- Fields ---- */
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.field label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+/* Field borders use the control colour, which keeps 3:1 contrast. */
+.field input,
+.field select,
+.field textarea {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.field textarea { resize: vertical; }
+
+.field__hint,
+.field__optional {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+/* ---- Errors: a red edge plus a written message, never colour alone ---- */
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
+
+.field__error {
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---- Checkbox row: box first, label beside it ---- */
+.field--check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: var(--space-3);
+}
+
+.field--check input {
+  width: 1.5rem;
+  min-height: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-accent-strong);
+}
+
+.field--check label {
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+}
+
+.field--check .field__error { grid-column: 1 / -1; }
+
+/* ---- Pilot interest form ---- */
+.pilot-form {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 56rem;
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.stack > .pilot-form { margin-top: var(--space-5); }
+
+.pilot-form__fields {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .pilot-form__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field--wide { grid-column: 1 / -1; }
+}
+
+.pilot-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.pilot-form__actions .small { color: var(--color-text-muted); }
+
+/* ---- Status after submitting ---- */
+.form-status:empty { display: none; }
+
+.form-status {
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--focus-width) solid var(--color-accent-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-tint);
+  font-weight: var(--weight-semibold);
+}
+
+.form-status[data-state="error"] {
+  border-left-color: var(--color-error);
+  background-color: var(--color-error-surface);
+}

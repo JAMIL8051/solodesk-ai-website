@@ -1,0 +1,89 @@
+{
+  "badge": "Simulated · Fictional data",
+  "workflow": [
+    "A customer calls your existing business number.",
+    "The AI receptionist answers and understands the inquiry.",
+    "It collects the customer and service details you need.",
+    "It prepares a structured service request.",
+    "You receive a notification you can act on.",
+    "You approve the next step.",
+    "The assistant coordinates the booking and follow-up you approved.",
+    "You receive productivity insights."
+  ],
+  "receptionist": {
+    "title": "AI receptionist call",
+    "intro": "Choose a customer inquiry to read a simulated call.",
+    "prompt": "Customer inquiries",
+    "choices": [
+      {
+        "id": "booking", "label": "Book a car detail",
+        "business": "Fictional mobile car detailing business in Surrey, BC",
+        "lines": [
+          { "who": "AI", "text": "Hi, you've reached Alex's Mobile Detailing. I'm the AI assistant that answers for Alex. How can I help?" },
+          { "who": "Caller", "text": "I'd like an interior clean for my SUV this weekend." },
+          { "who": "AI", "text": "Happy to help. Where would the vehicle be parked during the appointment?" },
+          { "who": "Caller", "text": "In my driveway, near King George Boulevard." },
+          { "who": "AI", "text": "That's inside Alex's service area. I'll send Alex your request for Saturday or Sunday, and you'll get a text once a time is confirmed." }
+        ]
+      },
+      {
+        "id": "quote", "label": "Ask for a quote",
+        "business": "Fictional landscaping business in Kelowna, BC",
+        "lines": [
+          { "who": "AI", "text": "Thanks for calling Morgan's Yard Care. I'm the AI assistant for Morgan. What can I do for you?" },
+          { "who": "Caller", "text": "How much would a spring cleanup cost for my backyard?" },
+          { "who": "AI", "text": "Morgan prices each yard individually. About how large is the yard, and are there flower beds or hedges?" },
+          { "who": "Caller", "text": "Medium sized, with two flower beds and one hedge." },
+          { "who": "AI", "text": "Thank you. I'll text you a secure link to upload a few photos, and Morgan will review them before sending a preliminary quote." }
+        ]
+      },
+      {
+        "id": "urgent", "label": "Report an urgent problem",
+        "business": "Fictional electrical contractor in Nanaimo, BC",
+        "lines": [
+          { "who": "AI", "text": "You've reached Riley Electric. I'm the AI assistant for Riley. How can I help?" },
+          { "who": "Caller", "text": "Half the outlets in my kitchen stopped working this morning." },
+          { "who": "AI", "text": "I'm sorry to hear that. If you see sparks or smell burning, please leave the area and call 911. Is anything like that happening?" },
+          { "who": "Caller", "text": "No, the outlets are just dead." },
+          { "who": "AI", "text": "Thanks. I've marked this as urgent and sent Riley a summary now. Riley will call you back as soon as possible." }
+        ]
+      }
+    ]
+  },
+  "owner": {
+    "title": "Owner text message",
+    "intro": "A new request arrives by text. Choose a reply to see the simulated next steps.",
+    "prompt": "Owner replies",
+    "message": "New request from Priya (fictional): loose deck boards and one cracked step. North Vancouver. Prefers Tuesday afternoon. 3 photos received. Reply A to accept, R to reschedule, M for more info or D to decline.",
+    "choices": [
+      { "id": "accept", "label": "Accept", "reply": "A", "steps": ["Priya is offered Tuesday at 1:00 p.m.", "The booking goes into your calendar once Priya confirms.", "Priya gets a reminder the day before."] },
+      { "id": "reschedule", "label": "Reschedule", "reply": "R Thursday", "steps": ["Priya is offered Thursday at 10:00 a.m. or 2:00 p.m.", "Priya's choice goes into your calendar.", "You get a text when the time is confirmed."] },
+      { "id": "more-info", "label": "Request more information", "reply": "M", "steps": ["Priya is asked for the deck's approximate size.", "Priya is asked whether the boards are wood or composite.", "You get the answers in one short summary."] },
+      { "id": "decline", "label": "Decline", "reply": "D", "steps": ["Priya receives a polite note that you are unavailable.", "The request is closed in your list.", "No further messages are sent."] }
+    ]
+  },
+  "modes": {
+    "title": "Availability modes",
+    "intro": "Choose a mode to see what callers would hear and what the assistant would do.",
+    "prompt": "Availability modes",
+    "choices": [
+      { "id": "normal", "label": "Normal", "greeting": "Thanks for calling. How can I help you today?", "behaviour": "Answers questions, collects job details and offers open times." },
+      { "id": "working", "label": "Working", "greeting": "Thanks for calling. Alex is on a job right now, but I can take your details.", "behaviour": "Collects the request and sends you a summary to review between jobs." },
+      { "id": "fully-booked", "label": "Fully booked", "greeting": "Thanks for calling. This week is fully booked, but I can add you to the waiting list.", "behaviour": "Offers the waiting list and the next week with openings." },
+      { "id": "after-hours", "label": "After-hours", "greeting": "Thanks for calling. We're closed for the day, and I can take a message for the morning.", "behaviour": "Takes a message and flags anything urgent for you." },
+      { "id": "vacation", "label": "Vacation", "greeting": "Thanks for calling. Alex is away until next Monday.", "behaviour": "Shares the return date, takes requests and holds them until you are back." }
+    ]
+  },
+  "report": {
+    "title": "Sample weekly business report",
+    "badge": "Illustrative · Fictional data",
+    "metrics": [
+      { "label": "Calls handled", "value": "38" },
+      { "label": "Service requests", "value": "14" },
+      { "label": "Estimated time saved", "value": "5.5 hours" },
+      { "label": "Completed jobs", "value": "9" },
+      { "label": "Outstanding actions", "value": "3" }
+    ],
+    "note": "Example layout only. These numbers are made up to show what a report could include."
+  }
+}

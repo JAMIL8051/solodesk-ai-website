@@ -1,0 +1,82 @@
+/* =========================================================
+   Pricing
+   Plan cards and the productivity savings calculator form.
+   ========================================================= */
+
+/* ---- Plan cards ---- */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.stack > .plan-grid { margin-top: var(--space-6); }
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.plan__name { font-size: var(--text-xl); }
+.plan__price { color: var(--color-text-muted); }
+
+.plan__amount {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-text);
+}
+
+.plan__minutes { font-weight: var(--weight-semibold); }
+.plan__includes { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.plan__features {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.plan__action { margin-top: auto; }
+
+/* ---- Savings calculator ---- */
+.calculator {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.stack > .calculator { margin-top: var(--space-5); }
+
+.calculator__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+}
+
+/* Field styles (.field) live in forms.css. */
+.calculator__result {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-tint);
+}
+
+.calculator__result strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+}
+
+.calculator__note { color: var(--color-text-muted); }

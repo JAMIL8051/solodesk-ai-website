@@ -1,0 +1,39 @@
+# CI/CD for the SoloDesk AI website.
+#   CI: this workflow runs every unit test on each push to dev or main and on
+#       each pull request into main. A red cross on the commit means a test failed.
+#   CD: GitHub Pages republishes the dev branch by itself after each push
+#       (Settings > Pages). See PUBLISHING.md, section 7, for the next steps.
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Run the unit tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests -v

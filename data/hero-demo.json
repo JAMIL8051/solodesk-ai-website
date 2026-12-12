@@ -1,0 +1,50 @@
+{
+  "title": "A customer calls while you are on a job",
+  "badge": "Simulated · Fictional data",
+  "call": {
+    "label": "Incoming call",
+    "caller": "Jordan (fictional customer)",
+    "detail": "Calling your business number at 7:42 a.m."
+  },
+  "summary": {
+    "label": "AI conversation summary",
+    "text": "Kitchen tap is leaking under the sink and water is pooling. Would like a visit this week, mornings preferred."
+  },
+  "request": {
+    "label": "Structured service request",
+    "fields": [
+      { "name": "Service", "value": "Plumbing repair" },
+      { "name": "Area", "value": "Burnaby, BC" },
+      { "name": "Urgency", "value": "Moderate" },
+      { "name": "Photos", "value": "2 received" },
+      { "name": "Preferred time", "value": "Thursday morning" },
+      { "name": "Returning customer", "value": "No" }
+    ]
+  },
+  "approval": {
+    "label": "Owner approval",
+    "prompt": "Choose a response to see what would happen next.",
+    "choices": [
+      {
+        "id": "accept",
+        "label": "Accept",
+        "response": "Simulated: Jordan is offered Thursday at 9:00 a.m. and asked to confirm."
+      },
+      {
+        "id": "reschedule",
+        "label": "Reschedule",
+        "response": "Simulated: Jordan is offered two other times next week."
+      },
+      {
+        "id": "more-info",
+        "label": "Request more information",
+        "response": "Simulated: Jordan is asked for a photo of the pipe under the sink."
+      },
+      {
+        "id": "decline",
+        "label": "Decline",
+        "response": "Simulated: Jordan receives a polite note that you are unavailable this week."
+      }
+    ]
+  }
+}

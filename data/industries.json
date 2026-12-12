@@ -1,0 +1,58 @@
+{
+  "badge": "Simulated · Sample questions",
+  "selector": {
+    "title": "Industry selector",
+    "intro": "Choose a business category to see questions the assistant could ask callers.",
+    "prompt": "Business categories"
+  },
+  "industries": [
+    {
+      "id": "handyman", "icon": "wrench", "title": "Handyman services",
+      "problem": "Calls come in while you are up a ladder, and small jobs are hard to price without details.",
+      "help": "Could collect the task list, photos and access details so you can price small jobs quickly.",
+      "questions": ["What needs fixing or installing?", "Can you send a photo of the area?", "Do you already have the parts or materials?", "Is there parking or a building access code we should know about?"]
+    },
+    {
+      "id": "trades", "icon": "bolt", "title": "Plumbing and electrical services",
+      "problem": "Urgent calls and routine jobs arrive together, and they are hard to tell apart from the van.",
+      "help": "Could ask safety and urgency questions first and flag emergencies for you right away.",
+      "questions": ["Is water leaking right now, or is the power out?", "Which room or fixture is affected?", "When did the problem start?", "Is the property a house, a condo or a business?"]
+    },
+    {
+      "id": "cleaning", "icon": "sparkle", "title": "Cleaning businesses",
+      "problem": "Every quote starts with the same questions about size, rooms and pets.",
+      "help": "Could gather home size, cleaning type and schedule before you prepare a quote.",
+      "questions": ["Do you need a regular, deep or move-out clean?", "How many bedrooms and bathrooms are there?", "Are there pets in the home?", "How often would you like a visit?"]
+    },
+    {
+      "id": "detailing", "icon": "car", "title": "Mobile car detailing",
+      "problem": "You are often outside with your hands full when customers call.",
+      "help": "Could book appointments by vehicle type and check the location before you drive there.",
+      "questions": ["What is the vehicle's make and size?", "Would you like the interior, the exterior or both?", "Where will the vehicle be parked?", "Is there enough space to work around the vehicle?"]
+    },
+    {
+      "id": "landscaping", "icon": "leaf", "title": "Landscaping",
+      "problem": "Spring brings a rush of calls, and many quotes need a site visit or photos first.",
+      "help": "Could collect yard size, photos and service area checks before you schedule a visit.",
+      "questions": ["Which services do you need, such as mowing, cleanup or planting?", "About how large is the yard?", "Can you share photos of the area?", "Is this a one-time job or regular maintenance?"]
+    },
+    {
+      "id": "beauty", "icon": "scissors", "title": "Beauty professionals",
+      "problem": "Answering the phone during an appointment interrupts the client in your chair.",
+      "help": "Could book, move and confirm appointments so you can stay with your client.",
+      "questions": ["Which service would you like to book?", "Is this your first visit?", "Which days and times suit you?", "Is there anything we should know before your appointment?"]
+    },
+    {
+      "id": "driving", "icon": "steering", "title": "Independent driving instructors",
+      "problem": "New students and lesson changes call while you are teaching on the road.",
+      "help": "Could answer common questions and offer open lesson times while you teach.",
+      "questions": ["Which road test are you preparing for?", "Have you taken lessons before?", "Where should lessons start?", "Which days and times work for you?"]
+    },
+    {
+      "id": "other", "icon": "briefcase", "title": "Other microbusinesses",
+      "problem": "Small businesses answer the same basic questions many times a week.",
+      "help": "Could be set up with your own questions, prices and service areas.",
+      "questions": ["What can we help you with today?", "What is the best way to reach you?", "When would you like the work done?", "How did you hear about us?"]
+    }
+  ]
+}

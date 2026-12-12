@@ -1,0 +1,34 @@
+{
+  "categories": [
+    {
+      "icon": "briefcase",
+      "title": "Business inquiries",
+      "text": "Questions about the proposed service and how it could fit your business.",
+      "email": ""
+    },
+    {
+      "icon": "globe",
+      "title": "Government and innovation partnerships",
+      "text": "Programs, research and innovation collaborations that support Canadian microbusinesses.",
+      "email": ""
+    },
+    {
+      "icon": "chart",
+      "title": "Investor inquiries",
+      "text": "Conversations about supporting the next stages of development.",
+      "email": ""
+    },
+    {
+      "icon": "layers",
+      "title": "Strategic partnerships",
+      "text": "Technology, industry association and service partners.",
+      "email": ""
+    },
+    {
+      "icon": "calendar",
+      "title": "Pilot participation",
+      "text": "Questions about the proposed pilot program and who it is for.",
+      "email": ""
+    }
+  ]
+}

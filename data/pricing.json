@@ -1,0 +1,18 @@
+{
+  "currency": "CAD",
+  "calculatorPlan": "solo-smart",
+  "plans": [
+    {
+      "id": "solo-lite", "name": "Solo Lite", "price": 39, "minutes": 60, "includes": "",
+      "features": ["AI telephone answering", "Customer intake", "Call summaries", "Owner notifications", "Basic availability modes"]
+    },
+    {
+      "id": "solo-smart", "name": "Solo Smart", "price": 99, "minutes": 200, "includes": "Solo Lite",
+      "features": ["Job-ready intake", "Photo collection", "Owner approval workflows", "Appointment scheduling", "Service area protection", "Customer follow-ups", "Productivity reporting"]
+    },
+    {
+      "id": "small-team", "name": "Small Team", "price": 199, "minutes": 450, "includes": "Solo Smart",
+      "features": ["Voice owner controls", "Quotation assistant", "Waiting-list automation", "Multiple staff routing", "Customer history", "Advanced reporting"]
+    }
+  ]
+}

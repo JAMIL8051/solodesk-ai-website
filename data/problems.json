@@ -1,0 +1,57 @@
+{
+  "problems": [
+    {
+      "icon": "phone",
+      "title": "Calls missed mid-job",
+      "text": "You are under a sink or up a ladder when the phone rings. By the time you call back, the customer may have booked someone else."
+    },
+    {
+      "icon": "moon",
+      "title": "Evenings spent returning calls",
+      "text": "Voicemails pile up during the day, so call-backs happen after dinner and take time away from family and rest."
+    },
+    {
+      "icon": "calendar",
+      "title": "Bookings managed by hand",
+      "text": "Appointments, changes and follow-ups live in a notebook, a text thread and your memory."
+    },
+    {
+      "icon": "clipboard",
+      "title": "Job details that get lost",
+      "text": "An address, a photo or a part number goes missing somewhere between the first call and the visit."
+    },
+    {
+      "icon": "clock",
+      "title": "Slow replies cost work",
+      "text": "When a customer has to wait for an answer, the job can go to whoever responds first."
+    },
+    {
+      "icon": "repeat",
+      "title": "The same questions, every call",
+      "text": "Name, address, what is wrong and when suits them: the same basic details, collected by hand every time."
+    },
+    {
+      "icon": "wallet",
+      "title": "No budget for an assistant",
+      "text": "Hiring an administrator is often out of reach for a business of one to five people."
+    },
+    {
+      "icon": "layers",
+      "title": "Software that gets in the way",
+      "text": "Many business tools are built for larger companies and take hours to learn and set up."
+    }
+  ],
+  "customerTypes": [
+    "Handymen",
+    "Plumbers",
+    "Electricians",
+    "Cleaning businesses",
+    "Mobile car detailers",
+    "Landscapers",
+    "Beauty professionals",
+    "Independent driving instructors",
+    "Home-based entrepreneurs",
+    "Independent contractors",
+    "Other Canadian microbusinesses"
+  ]
+}
