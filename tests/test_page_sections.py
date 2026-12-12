@@ -59,6 +59,10 @@ class PageSectionsTest(unittest.TestCase):
         self.assertIn("scrollToHash()", self.main)
         self.assertIn('root.style.scrollBehavior = "auto"', self.loader)
 
+    def test_a_badly_encoded_link_never_throws(self):
+        self.assertIn("const id = hashId(doc.location.hash);", self.loader)
+        self.assertRegex(self.loader, r"try \{\s+return decodeURIComponent")
+
     def test_page_explains_what_needs_javascript(self):
         self.assertIn("<noscript>", self.index)
 

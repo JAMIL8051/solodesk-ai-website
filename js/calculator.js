@@ -7,7 +7,10 @@
 import { escapeHtml } from "./render.js";
 
 const MONTHS_PER_YEAR = 12;
-const CAD = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
+// Both digit limits are set: older browsers reject a maximum below the currency default of 2.
+const CAD = new Intl.NumberFormat("en-CA", {
+  style: "currency", currency: "CAD", minimumFractionDigits: 0, maximumFractionDigits: 0,
+});
 
 /** Turn a form value into an amount. Blanks, text and negative numbers count as zero. */
 export function toAmount(value) {
@@ -46,12 +49,19 @@ export function renderResult({ monthly, annual }) {
       ${warning}`;
 }
 
+/** Shown instead of the figures when a number is above its field's limit. */
+function renderOverLimit(maxHours, maxRate) {
+  return `<p>Enter up to ${escapeHtml(maxHours)} hours and an hourly value of up to ${escapeHtml(formatCad(Number(maxRate)))} to see an estimate.</p>`;
+}
+
 /** Recalculate whenever a field changes. The form never submits anywhere. */
 export function wireCalculator(form) {
   const result = form.querySelector("[data-calc-result]");
   const update = () => {
     const { hours, rate, cost } = form.elements;
-    result.innerHTML = renderResult(netTimeValue(hours.value, rate.value, cost.value));
+    result.innerHTML = hours.validity.rangeOverflow || rate.validity.rangeOverflow
+      ? renderOverLimit(hours.max, rate.max)
+      : renderResult(netTimeValue(hours.value, rate.value, cost.value));
   };
   form.addEventListener("input", update);
   form.addEventListener("change", update);

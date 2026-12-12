@@ -10,7 +10,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="SoloDesk AI | AI Receptionist for Canadian Independent Businesses">
   <meta property="og:description" content="A proposed AI receptionist and business assistant for Canadian independent business owners. In development; every demo is simulated.">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    // js/main.js marks the page as booted. If it never runs, show the menu links as a plain
+    // list and a short notice, instead of a menu button that does nothing.
+    document.documentElement.classList.add("js");
+    addEventListener("load", () => {
+      if (document.documentElement.dataset.boot === "ok") return;
+      document.documentElement.classList.remove("js");
+      document.getElementById("boot-error").hidden = false;
+    });
+  </script>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,6 +104,7 @@
     </section>
 
     <noscript><p class="container placeholder-note">Turn on JavaScript to see the rest of this page, including the simulated demos.</p></noscript>
+    <p class="container status-note" id="boot-error" role="alert" hidden>Part of this page could not load. Please reload the page to try again.</p>
 
     <section id="solution" class="section section--tint" aria-labelledby="solution-title" data-section="solution"></section>
 

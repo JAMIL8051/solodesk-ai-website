@@ -1,8 +1,9 @@
 /**
  * Entry point.
- * Starts the navigation, fills the page sections from sections/, then loads
- * each content file in data/ and renders its part of the page. Parts load
- * independently, so one missing file never blanks the rest of the page.
+ * Starts the navigation (a failure there never stops the rest), fills the page
+ * sections from sections/, then loads each content file in data/ and renders
+ * its part of the page. Parts load independently, so one missing file never
+ * blanks the rest of the page.
  */
 import { renderPlanOptions, wireCalculator } from "./calculator.js";
 import { wireChoices } from "./choices.js";
@@ -17,8 +18,19 @@ import { choiceResponse, renderCards, renderChips, renderHeroDemo } from "./rend
 import { loadSections, scrollToHash } from "./sections.js";
 import { applyBrand, loadJson } from "./site.js";
 
-document.documentElement.classList.add("js");
-initNav();
+const root = document.documentElement;
+root.dataset.boot = "ok"; // every module loaded; the check in index.html looks for this
+startNav();
+
+/** Wire the menu. If that fails, remove the "js" class so the links show as a plain list. */
+function startNav() {
+  try {
+    initNav();
+  } catch (error) {
+    console.error(error);
+    root.classList.remove("js");
+  }
+}
 
 function fill(selector, html) {
   const target = document.querySelector(selector);

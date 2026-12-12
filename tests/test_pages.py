@@ -1,4 +1,5 @@
 """Module 8 checks: the footer, the Privacy and Terms pages, and site-wide quality rules."""
+import json
 import re
 import unittest
 
@@ -110,6 +111,17 @@ class SiteQualityTest(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertFalse(parse(read(name)).find("meta", name="robots"))
                 self.assertNotIn("noindex", read(name))
+
+    def test_head_tags_use_the_brand_from_site_data(self):
+        brand = json.loads(read("data/site.json"))["brandName"]
+        for name in ["index.html", *TEXT_PAGES]:
+            page = parse(read(name))
+            tags = {"title": page.title, "description": page.find("meta", name="description")[0]["content"]}
+            if name == "index.html":
+                tags["og:title"] = page.find("meta", property="og:title")[0]["content"]
+            for tag, text in tags.items():
+                with self.subTest(page=name, tag=tag):
+                    self.assertIn(brand, text)
 
     def test_shared_links_get_a_title_and_description(self):
         page = parse(read("index.html"))

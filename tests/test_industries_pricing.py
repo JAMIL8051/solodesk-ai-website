@@ -90,6 +90,13 @@ class PricingTest(unittest.TestCase):
         self.assertRegex(self.pricing, r'aria-live="polite" data-calc-result')
         self.assertIn("not a promise of cash savings", self.pricing)
 
+    def test_currency_format_works_in_older_browsers(self):
+        self.assertIn("minimumFractionDigits: 0, maximumFractionDigits: 0", self.calculator)
+
+    def test_no_estimate_for_numbers_above_the_field_limits(self):
+        self.assertIn("hours.validity.rangeOverflow || rate.validity.rangeOverflow", self.calculator)
+        self.assertIn("renderOverLimit(hours.max, rate.max)", self.calculator)
+
     def test_calculator_formula_and_safety(self):
         self.assertIn("toAmount(hours) * toAmount(rate) - toAmount(cost)", self.calculator)
         self.assertIn("const MONTHS_PER_YEAR = 12;", self.calculator)

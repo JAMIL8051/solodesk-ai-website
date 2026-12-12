@@ -99,7 +99,7 @@ The suite checks:
 
 - design tokens (the brand palette and WCAG AA colour contrast)
 - base and component CSS (tokens only, visible focus, reduced motion, touch targets)
-- page structure and navigation (landmarks, headings, menu order, calls to action)
+- page structure and navigation (landmarks, headings, menu order, calls to action, a plain link list if scripts fail)
 - content data (matches the client brief, icons, "simulated" labels, no unverifiable claims)
 - section files (every shell has a file, headings line up, loaded before data)
 - JavaScript modules (imports, data paths, escaping of every inserted value)
@@ -126,6 +126,7 @@ The site is built and reviewed one module at a time.
 | 8 | Footer, Privacy and Terms, responsive, accessibility and quality pass | Done, in review |
 | 9 | Publish: client link and publishing guide | Done, in review |
 | 10 | Production polish: finished wording, open to search engines, CI pipeline | Done, in review |
+| 11 | Code review fixes: older browsers, script failures, form and calculator edge cases | Done, in review |
 
 The client reviews the visual design after module 3, before the remaining modules are built.
 
@@ -135,7 +136,8 @@ The client reviews the visual design after module 3, before the remaining module
 - **Tokens only:** colours, sizes and motion are defined once in `css/tokens.css`.
   Other stylesheets use `var(--token)` and never contain raw colour values.
 - **Replaceable brand:** the brand name in the page body is wrapped in `<span data-brand>`,
-  so it can be changed in one place (`data/site.json`).
+  so it can be changed in one place (`data/site.json`). The `<title>` and meta tags are edited
+  by hand, because search engines read them before scripts run; a test checks they match.
 - **Escaped content:** text from `data/` is always escaped before it reaches the page.
 - **Honest content:** never invent people, testimonials, endorsements, certifications or results.
   Mark proposed features and simulations clearly.

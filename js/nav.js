@@ -30,7 +30,11 @@ export function initNav(doc = document, win = window) {
     }
   });
 
-  win.matchMedia(DESKTOP_QUERY).addEventListener("change", (event) => {
+  const desktop = win.matchMedia(DESKTOP_QUERY);
+  const closeOnDesktop = (event) => {
     if (event.matches) setOpen(false);
-  });
+  };
+  // Safari before version 14 only has the older addListener method.
+  if (desktop.addEventListener) desktop.addEventListener("change", closeOnDesktop);
+  else desktop.addListener(closeOnDesktop);
 }

@@ -85,6 +85,15 @@ class PilotFormTest(unittest.TestCase):
         asked = " ".join([*self.labels.values(), *(a.get("name", "") for a in self.controls.values())])
         self.assertNotRegex(asked.lower(), SENSITIVE)
 
+    def test_phone_needs_at_least_seven_digits(self):
+        pattern = self.page.find("input", id="pilot-phone")[0]["pattern"]
+        for number in ("(250) 555-0100", "+1 604.555.0199", "555 0100"):
+            with self.subTest(number=number):
+                self.assertTrue(re.fullmatch(pattern, number))
+        for junk in ("-------", "((( )))", "call me", "12-34-56"):
+            with self.subTest(junk=junk):
+                self.assertIsNone(re.fullmatch(pattern, junk))
+
     def test_form_sends_nothing_and_says_so(self):
         form = self.page.find("form")[0]
         self.assertIn("novalidate", form)
@@ -108,6 +117,11 @@ class PilotScriptTest(unittest.TestCase):
         self.assertIn("not open yet", message)
         self.assertIn("nothing was sent", message)
         self.assertNotRegex(message.lower(), r"received|we will contact|submitted")
+
+    def test_status_line_follows_later_changes(self):
+        handler = self.src.split('form.addEventListener("change"', 1)[1]
+        self.assertIn("refreshStatus(status, fields)", handler)
+        self.assertIn("delete status.dataset.state", self.src)
 
     def test_nothing_leaves_the_page(self):
         self.assertNotRegex(self.src, r"fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|\.submit\(")

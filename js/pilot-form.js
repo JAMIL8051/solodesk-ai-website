@@ -11,7 +11,7 @@ export const NOT_SENT =
 /** Shown when the value is there but in the wrong shape, by input type. */
 const FORMAT_ERRORS = {
   email: "Enter an email address, such as name@example.ca.",
-  tel: "Enter a phone number using digits, spaces, brackets or dashes.",
+  tel: "Enter a phone number with at least 7 digits. Spaces, brackets and dashes are fine.",
 };
 
 /** The error message for one field, or "" when its answer is fine. */
@@ -52,6 +52,20 @@ function summary(count) {
   return `Please check ${count} ${count === 1 ? "answer" : "answers"} in the form above.`;
 }
 
+/**
+ * After an answer changes, the last result may be out of date. Update the count
+ * of answers still flagged, or clear the line so it never says "complete" wrongly.
+ */
+function refreshStatus(status, fields) {
+  const flagged = fields.filter((field) => field.hasAttribute("aria-invalid")).length;
+  if (status.dataset.state === "error" && flagged) {
+    status.textContent = summary(flagged);
+  } else if (status.dataset.state) {
+    status.textContent = "";
+    delete status.dataset.state;
+  }
+}
+
 /** Check every answer on submit, and re-check a field as soon as it changes. */
 export function wirePilotForm(form) {
   const fields = [...form.querySelectorAll("input, select, textarea")];
@@ -67,5 +81,6 @@ export function wirePilotForm(form) {
 
   form.addEventListener("change", (event) => {
     if (event.target.hasAttribute("aria-invalid")) check(event.target);
+    refreshStatus(status, fields);
   });
 }

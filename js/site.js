@@ -2,6 +2,8 @@
  * Shared by every page: load a data file and apply the brand name.
  * The home page uses these through main.js. The Privacy and Terms pages
  * call applySiteBrand() so the brand still changes in one place.
+ * Search engines and link previews read the <title> and meta tags before any
+ * script runs, so those are edited by hand. A test checks they use the brand.
  */
 const SITE_DATA = "data/site.json";
 

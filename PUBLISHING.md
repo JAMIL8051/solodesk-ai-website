@@ -62,7 +62,7 @@ Do these before sharing the site publicly:
 - [ ] Add the verified contact emails to `data/contact.json`.
 - [ ] Connect the pilot form to an approved form service (section 6).
 - [ ] Have `privacy.html` and `terms.html` reviewed, and expand them before collecting any personal information.
-- [ ] Confirm the final brand name. Change it in `data/site.json`, and in the `<title>` and description lines at the top of `index.html`, `privacy.html` and `terms.html`.
+- [ ] Confirm the final brand name. Change it in `data/site.json`, and in the `<title>`, description and `og:title` lines at the top of `index.html`, `privacy.html` and `terms.html`. A test fails until they all match.
 - [ ] Move to Cloudflare Pages (section 5).
 
 ## 5. Move to Cloudflare Pages (planned for launch)

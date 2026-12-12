@@ -29,11 +29,20 @@ export function loadSections(doc = document) {
  * before the sections are filled. Scroll again once the content is in place.
  */
 export function scrollToHash(doc = document) {
-  const id = decodeURIComponent(doc.location.hash.slice(1));
+  const id = hashId(doc.location.hash);
   const target = id && doc.getElementById(id);
   if (!target) return;
   const root = doc.documentElement;
   root.style.scrollBehavior = "auto"; // jump straight there; smooth scrolling is for clicks
   target.scrollIntoView();
   root.style.removeProperty("scroll-behavior");
+}
+
+/** The id in a link such as #pricing. A badly encoded link is used as typed. */
+function hashId(hash) {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch (error) {
+    return hash.slice(1);
+  }
 }
